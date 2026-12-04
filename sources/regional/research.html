@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Исследование кейса ЭкоНива</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<style>
+  @font-face { font-family: "Manrope Local"; src: url("../Шрифты/Manrope-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Manrope Local"; src: url("../Шрифты/Manrope-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Manrope Local"; src: url("../Шрифты/Manrope-ExtraBold.ttf"); font-weight: 800; }
+  :root {
+    --leaf: #1F3B1C; --leaf2: #2C5A25; --grass: #3E7424; --moss: #4F7F2C;
+    --sage: #E1ECD2; --cream: #FBF8EE; --paper: #F4F0E2; --kraft: #EFE3C8;
+    --ink: #2F3D2C; --muted: #5A6656; --soil: #6B4423; --rust: #9A3B12;
+    --ok: #2E6A1F; --okbg: #DCEBCB; --warn: #8A5A00; --warnbg: #F6E7C4; --bad: #9A3B12; --badbg: #F5D9CC;
+    --info: #2C5A7A; --infobg: #DCE8F0; --line: #D9D2BC;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Manrope", "Manrope Local", Arial, sans-serif; }
+  a { color: var(--grass); }
+  .hero { position: relative; min-height: 340px; background: #DDE8CF url("img/luga.webp") center 60% / cover no-repeat; display: flex; align-items: flex-end; }
+  .hero-card { margin: 0 auto 32px; width: min(1100px, calc(100% - 32px)); background: rgba(251,248,238,.9); backdrop-filter: blur(10px); border-radius: 28px; padding: 28px 36px; box-shadow: 0 16px 40px rgba(31,59,28,.18); }
+  .eyebrow { font-weight: 700; color: var(--grass); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+  h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; margin: 6px 0 10px; color: var(--leaf); font-weight: 800; }
+  .team { display: inline-block; background: var(--leaf); color: #DDEFC4; border-radius: 999px; padding: 6px 16px; font-weight: 800; }
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(31,59,28,.96); }
+  nav .in { width: min(1100px, calc(100% - 32px)); margin: 0 auto; display: flex; gap: 4px; overflow-x: auto; padding: 10px 0; }
+  nav a { color: #DDEFC4; text-decoration: none; white-space: nowrap; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  nav a:hover { background: rgba(255,255,255,.12); }
+  main { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 80px; }
+  section { margin: 0 0 48px; }
+  h2 { font-size: clamp(24px, 3.2vw, 34px); color: var(--leaf); margin: 0 0 6px; font-weight: 800; }
+  h2 .num { color: var(--moss); }
+  .slide-tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--cream); background: var(--moss); border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  .slide-tag.next { background: var(--soil); }
+  h3 { font-size: 20px; color: var(--leaf); margin: 28px 0 10px; font-weight: 800; }
+  .lead { font-size: 18px; }
+  .card { background: var(--cream); border: 1px solid var(--line); border-radius: 20px; padding: 20px 24px; margin: 14px 0; }
+  .card.dark { background: linear-gradient(120deg, var(--leaf2), var(--leaf)); color: var(--cream); border: none; }
+  .card.dark .eyebrow { color: #C9E3A5; }
+  .card.kraft { background: repeating-linear-gradient(115deg, #EFE3C8 0 3px, #EBDDBF 3px 6px); border: none; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 760px) { .grid2, .grid3, .grid4 { grid-template-columns: 1fr; } .hero-card { padding: 20px; } }
+  .stat b { display: block; font-size: 30px; color: var(--moss); line-height: 1.1; font-weight: 800; }
+  .card.dark .stat b { color: #C9E3A5; }
+  .stat span { font-size: 14px; color: var(--muted); display: block; }
+  .card.dark .stat span { color: #CFE0C2; }
+  .tbl { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--cream); border-radius: 14px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--sage); color: var(--leaf); font-weight: 700; }
+  td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  sup a { text-decoration: none; font-weight: 700; font-size: 12px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 1px 9px; margin-left: 4px; white-space: nowrap; vertical-align: 1px; }
+  .ok { background: var(--okbg); color: var(--ok); }
+  .warn { background: var(--warnbg); color: var(--warn); }
+  .bad { background: var(--badbg); color: var(--bad); }
+  .info { background: var(--infobg); color: var(--info); }
+  .flag { border-left: 5px solid var(--warn); background: var(--warnbg); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+  .flag.ok { border-left-color: var(--ok); background: var(--okbg); }
+  .flag.info { border-left-color: var(--info); background: var(--infobg); }
+  .swot { border-radius: 16px; padding: 14px 18px; }
+  .swot.s, .swot.o { background: var(--sage); }
+  .swot.w, .swot.t { background: var(--kraft); }
+  .swot h4 { margin: 0 0 6px; font-size: 16px; color: var(--leaf); }
+  .swot.w h4, .swot.t h4 { color: var(--soil); }
+  .concl { background: linear-gradient(135deg, #4F7F2C, #36611E); color: var(--cream); border-radius: 16px; padding: 14px 18px; }
+  .concl b { color: #DDEFC4; }
+  .concl a { color: #DDEFC4; }
+  .formula { font-family: "Cambria Math", "Times New Roman", serif; font-size: 20px; background: var(--cream); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 16px; display: inline-block; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .src-note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  ol.src li { margin: 0 0 8px; }
+  ol.src li:target, tr:target { background: var(--warnbg); border-radius: 8px; }
+  .prompt { white-space: pre-wrap; background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  img.inline { width: 100%; max-height: 220px; object-fit: cover; border-radius: 16px; display: block; }
+  .hyp { background: var(--cream); border: 1px solid var(--line); border-left: 6px solid var(--moss); border-radius: 14px; padding: 14px 18px; margin: 10px 0; }
+  .hyp b.h { color: var(--leaf); }
+  .hyp .row { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; font-size: 15px; margin-top: 6px; }
+  .hyp .row span:nth-child(odd) { color: var(--muted); font-weight: 700; }
+  @media (max-width: 760px) { .hyp .row { grid-template-columns: 1fr; } }
+  .bar { height: 10px; border-radius: 999px; background: var(--sage); position: relative; margin-top: 6px; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--moss); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-card">
+    <div class="eyebrow">Кейс-чемпионат «Ключ» · 2026/27 · ГК «ЭкоНива» · Челябинская область</div>
+    <h1>Экологично и экономично!</h1>
+    <p style="margin:0 0 12px">Рабочая версия полного решения: данные, расчёты и выводы без ограничений по объёму слайдов. Разделы 1–3 повторяют слайды презентации, разделы 4–8 — материал для следующих слайдов (до матрицы выбора продукта).</p>
+    <span class="team">by team Кибермосква2077</span>
+    <span class="muted" style="margin-left:10px">Версия от 20.10.2026 · дедлайн решения 21.10.2026</span>
+  </div>
+</header>
+
+<nav><div class="in">
+  <a href="#s1">1 · Титул</a>
+  <a href="#s2">2 · Разбор задачи</a>
+  <a href="#s3">3 · CustDev</a>
+  <a href="#s4">4 · Рынок ЧО</a>
+  <a href="#s5">5 · ЦА и потребители</a>
+  <a href="#s6">6 · Конкуренты</a>
+  <a href="#s7">7 · Экология</a>
+  <a href="#s8">8 · Смежные отрасли</a>
+  <a href="#src">Источники</a>
+  <a href="#diary">Дневник промптов</a>
+  <a href="#hyp">Гипотезы</a>
+  <a href="#check">Расхождения</a>
+</div></nav>
+
+<main>
+
+<!-- ======================= 1 ======================= -->
+<section id="s1">
+  <span class="slide-tag">Слайд 1</span>
+  <h2><span class="num">1 ·</span> Экологично и экономично!</h2>
+  <p>Титульный слайд: кейс «Накормить будущее: агротех и фудтех от поля до стола», заказчик ГК «ЭкоНива», регион Челябинская область, команда Кибермосква2077 <sup><a href="#r1">[1]</a></sup>.</p>
+
+  <h3>Задание кейса</h3>
+  <div class="card dark">
+    <div class="eyebrow">Главный вопрос задания</div>
+    <p style="font-size:20px;font-weight:700;margin:6px 0 0">Какой новый продукт с эко-ценностью запустить компании «ЭкоНива»?</p>
+    <p style="margin:8px 0 0">Ожидаемый результат: концепция нового продукта с эко-ценностью и стратегия его продвижения в регионе <sup><a href="#r1" style="color:#C9E3A5">[1]</a></sup>.</p>
+  </div>
+  <div class="grid4">
+    <div class="card"><b>01 · Новая эко-ценность</b><br>Такой ценности ещё нет в линейке. Её нужно обосновать расчётом или данными. Углеродный след — реальные цифры, не декларация.</div>
+    <div class="card"><b>02 · Ценности бренда</b><br>Честность, открытость, надёжность, натуральность, качество, «от поля до прилавка».</div>
+    <div class="card"><b>03 · Своё производство</b><br>Один из заводов ГК «ЭкоНива» или копакинговая площадка.</div>
+    <div class="card"><b>04 · Близость к сырью</b><br>Не больше 1,5 ч пути молоковозом от сырьевого хозяйства до завода.</div>
+  </div>
+  <p>Задачи кейса: анализ рынка; анализ конкурентов и смежных отраслей; концепция продукта (название, внешний вид и упаковка, технология, площадка); стратегия продвижения (ЦА, каналы, этапы запуска онлайн и офлайн) <sup><a href="#r1">[1]</a></sup>. Номинация «Яков и Партнёры» — «Эко-ценность, доказанная цифрами»: лучший расчёт углеродного следа, экономии ресурсов или эффекта упаковки из вторсырья <sup><a href="#r1">[1]</a></sup>.</p>
+  <p class="muted">Формат: PDF, до 16 слайдов + до 5 слайдов приложений, 8 минут + 5 минут вопросов, отдельный слайд об ИИ. Нельзя поручать ИИ основную идею и ключевые разделы и нельзя создавать вымышленные данные и источники. Оценка — медиана оценок жюри по 8 критериям по 0–3 балла, максимум 24 <sup><a href="#r1">[1]</a></sup>.</p>
+
+  <h3>ГК «ЭкоНива» сегодня <span class="muted">(данные компании, май 2026)</span></h3>
+  <div class="card"><div class="grid4">
+    <div class="stat"><b>1,5 млн т</b><span>молока в год, лидер в России</span></div>
+    <div class="stat"><b>648 тыс. га</b><span>сельхозземель</span></div>
+    <div class="stat"><b>257,7 тыс.</b><span>голов КРС</span></div>
+    <div class="stat"><b>&gt;40</b><span>регионов присутствия</span></div>
+    <div class="stat"><b>18 000</b><span>сотрудников</span></div>
+    <div class="stat"><b>100+</b><span>фирменных магазинов в 15 регионах</span></div>
+    <div class="stat"><b>5</b><span>заводов по переработке молока</span></div>
+    <div class="stat"><b>75 тыс. т</b><span>семян в год</span></div>
+  </div><p class="src-note">Задание кейса, стр. 9 <sup><a href="#r1">[1]</a></sup>. Принцип «от поля до прилавка»: корм → молодняк → молоко → переработка на 5 заводах → реализация. Ассортимент (стр. 11): молоко, HoReCa, масло, творог, йогурты и десерты, кисломолочка, мороженое, вытяжные сыры, полутвёрдые и твёрдые сыры (Dürr), напиток «Хай Фокус» (копакинг) — новинка не должна их дублировать.</p></div>
+  <p>Цена бренда, по словам самой компании, — «средний / средний+» <sup><a href="#r14">[14]</a></sup> <span class="badge warn">рекламный материал</span>.</p>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section id="s2">
+  <span class="slide-tag">Слайд 2</span>
+  <h2><span class="num">2 ·</span> Разбор задачи: PSW · SWOT · SMART</h2>
+
+  <h3>PSW — постановка проблемы</h3>
+  <div class="card dark">
+    <div class="eyebrow">Ключевой вопрос</div>
+    <p style="font-size:19px;font-weight:600;margin:6px 0 0">Какой один новый продукт с эко-ценностью «ЭкоНива» может выпускать на своей площадке или у копакера в пределах 1,5 ч от сырья и как успешно вывести его на рынок Челябинской области, чтобы укрепить позиции бренда и максимизировать прибыль?</p>
+  </div>
+
+  <h3>Контекст рынка</h3>
+  <div class="tbl"><table>
+    <tr><th>Показатель</th><th>Значение</th><th>Период и база</th><th>Источник</th></tr>
+    <tr><td>Объём рынка молочной продукции</td><td>~2,8 трлн ₽</td><td>оценка за 2025 г., в деньгах</td><td>задание, стр. 13 <sup><a href="#r1">[1]</a></sup></td></tr>
+    <tr><td>Производство сырого молока</td><td>34,3 млн т</td><td>2025 г.</td><td><sup><a href="#r1">[1]</a></sup></td></tr>
+    <tr><td>Рост оборота рынка</td><td>+19,4%</td><td>9 мес. 2025 к 9 мес. 2024, в деньгах</td><td><sup><a href="#r1">[1]</a></sup></td></tr>
+    <tr><td>Сыры / творог / мороженое</td><td>+5,1% / +5,0% / +16,6%</td><td><b>производство в тоннах, 2024 к 2023</b> (841 тыс. т сыров, 474,5 тыс. т творога, 600 тыс. т мороженого)</td><td><sup><a href="#r1">[1]</a><a href="#r7">[7]</a></sup> <span class="badge ok">база уточнена</span></td></tr>
+    <tr><td>Экспорт молочной продукции</td><td>до +14% (за 2025: &gt;$500 млн, +13%)</td><td>год к году</td><td><sup><a href="#r1">[1]</a><a href="#r8">[8]</a></sup></td></tr>
+    <tr><td>Розница в натуре (Nielsen) — не из задания</td><td>−2,8%</td><td>IX.2024–VIII.2025</td><td><sup><a href="#r4">[4]</a><a href="#r5">[5]</a></sup></td></tr>
+    <tr><td>Розница за 2025 («Честный знак», «СберАналитика», inSales)</td><td>+3% в натуре, +26% в деньгах; онлайн +14,8% / +31,5%</td><td>2025 к 2024</td><td><sup><a href="#r3">[3]</a></sup></td></tr>
+  </table></div>
+  <p>Спрос поляризуется: растёт запрос и на недорогие продукты, и на премиум, поэтому нужно выбрать один ценовой сегмент. Тренды задания: ЗОЖ и функциональное питание (высокобелковые и безлактозные продукты), снекификация и формат «на бегу», премиумизация и крафт, детское и специализированное питание <sup><a href="#r1">[1]</a></sup>.</p>
+
+  <h3>Реальный рост рынка: формула Фишера</h3>
+  <p><span class="formula">1 + i = (1 + r)(1 + π) &nbsp;⇒&nbsp; r = (1 + i) / (1 + π) − 1</span></p>
+  <p>i — номинальный рост (+19,4%), π — инфляция за тот же период, r — реальный рост. Рост рынка дан за 9 мес. 2025 к 9 мес. 2024, поэтому берём среднюю годовую инфляцию за январь–сентябрь 2025. По данным Банка России (г/г): 9,92; 10,06; 10,34; 10,23; 9,88; 9,40; 8,79; 8,14; 7,98%. Среднее = 84,74 / 9 = 9,42% <sup><a href="#r6">[6]</a></sup> <span class="badge ok">сверено с cbr.ru</span></p>
+  <div class="tbl"><table>
+    <tr><th>Вариант</th><th>Инфляция π</th><th>Реальный рост r</th><th>Комментарий</th></tr>
+    <tr><td><b>A. Средняя за 9 мес. 2025 (основной)</b></td><td>9,42%</td><td><b>1,194 / 1,0942 − 1 = +9,1%</b></td><td>Периоды совпадают</td></tr>
+    <tr><td>B. Годовая на конец сентября 2025</td><td>7,98%</td><td>1,194 / 1,0798 − 1 = +10,6%</td><td>Завышает: сравнивает период с точкой</td></tr>
+    <tr><td>C. Приближённая i − π</td><td>9,42%</td><td>19,4 − 9,42 = +10,0%</td><td>Неточна при высокой инфляции</td></tr>
+  </table></div>
+  <p class="muted">Оговорка: средняя из годовых темпов — приближение к отношению средних уровней цен за 9 мес. Общий ИПЦ — не цены на молочку, поэтому +9,1% — это «рост сверх общей инфляции», а не рост в натуре.</p>
+  <p><b>Проверка через цены на полке.</b> По Росстату на 04.08.2025 к той же дате 2024 года: молоко пастеризованное +21,3%, сметана +21,5%, сыры +20,1%, творог +13,9%, масло +26,5%; сырое молоко в июне 2025 — +23,4% <sup><a href="#r9">[9]</a></sup>. Розница за 2025 год: +26% в деньгах при +3% в натуре <sup><a href="#r3">[3]</a></sup>. Почти весь рост в деньгах — это цены.</p>
+  <div class="flag ok"><b>Ответ жюри одной фразой:</b> рынок растёт в деньгах на 19,4%, сверх общей инфляции — примерно на 9%, а в натуре почти стоит (−2,8% за IX.24–VIII.25 по Nielsen, +3% за 2025 по «Честному знаку»). Рост в основном ценовой. В натуре растут отдельные категории: десерты, сыры, кисломолочка, творог.</div>
+
+  <h3>Где рост есть в натуре</h3>
+  <div class="tbl"><table>
+    <tr><th>Категория (розница 2025)</th><th>В натуре</th><th>В деньгах</th></tr>
+    <tr><td>Молочные десерты</td><td class="n">+16,7%</td><td class="n">+38%</td></tr>
+    <tr><td>Сыры</td><td class="n">+11,2%</td><td class="n">+29,3%</td></tr>
+    <tr><td>Кисломолочная продукция</td><td class="n">+8,4%</td><td class="n">+36%</td></tr>
+    <tr><td>Творог</td><td class="n">+6%</td><td class="n">+26%</td></tr>
+  </table></div>
+  <p class="src-note">«Честный знак», «СберАналитика», inSales через «Коммерсантъ», 02.03.2026 <sup><a href="#r3">[3]</a></sup>.</p>
+  <p>Отдельно растёт белковый сегмент: высокобелковые йогурты и десерты +52% в натуре (NTech), обогащённая молочка +123,5% в деньгах (NielsenIQ) <sup><a href="#r59">[59]</a><a href="#r60">[60]</a></sup> <span class="badge info">пересказ через DairyNews</span>.</p>
+
+  <h3>Критерии успеха, ограничения, стейкхолдеры</h3>
+  <div class="grid3">
+    <div class="card"><b>Критерии успеха</b><br>Оригинальность: продукт не дублирует SKU. Новая эко-ценность, доказанная расчётом. Лёгкое внедрение на текущих мощностях. Ценности бренда <sup><a href="#r1">[1]</a></sup>.</div>
+    <div class="card"><b>Ограничения</b><br>Рынок — Челябинская обл. (федеральный запуск — идея масштабирования). Не больше 1,5 ч молоковозом от фермы до завода. Онлайн + офлайн. Срок — 21.10.2026.</div>
+    <div class="card"><b>Стейкхолдеры</b><br>Руководство «ЭкоНивы» (решение), «Яков и Партнёры» (номинация), сети и маркетплейсы, покупатели ЧО, местные конкуренты.</div>
+  </div>
+
+  <h3>SWOT «ЭкоНивы» в Челябинской области</h3>
+  <div class="grid2">
+    <div class="swot s"><h4>S · Сильные стороны</h4>Полный цикл «от поля до стола»: эко-эффект можно посчитать по всей цепочке. Крупнейший производитель сырого молока в России <sup><a href="#r1">[1]</a></sup>, 5 заводов. Доверие к натуральности, экскурсии на фермы <sup><a href="#r1">[1]</a></sup>.</div>
+    <div class="swot w"><h4>W · Слабые стороны</h4>Нет завода и фирменной розницы в ЧО: ближайший завод в ~723 км по дорогам <sup><a href="#r23">[23]</a></sup>. Бренд в регионе почти не ищут: доля в поиске 0,16 от средней <sup><a href="#r33">[33]</a></sup>. Логистика требует холодовой цепи.</div>
+    <div class="swot o"><h4>O · Возможности</h4>ЗОЖ, снеки и белковые категории растут; в натуре растут сыры, кисломолочка, творог, десерты <sup><a href="#r3">[3]</a></sup>. В ЧО интерес к базовой молочке растёт быстрее страны (раздел 4). Конкурент в ЧО сливает сыворотку (раздел 3).</div>
+    <div class="swot t"><h4>T · Угрозы</h4>Лояльность к местным брендам, высокая конкуренция. Цена — главный барьер к здоровому питанию для 61% <sup><a href="#r36">[36]</a></sup>. Скепсис к эко-заявлениям. Дорогая эко-упаковка.</div>
+  </div>
+
+  <h3>SMART продукта</h3>
+  <div class="tbl"><table>
+    <tr><th>Буква</th><th>Что значит для нас</th><th>Статус</th></tr>
+    <tr><td><b>S</b> — конкретный</td><td>Один продукт, Челябинская обл., чёткая ЦА</td><td>ЦА — гипотезы (см. «Гипотезы»)</td></tr>
+    <tr><td><b>M</b> — измеримый</td><td>Экономика + эко-метрика: CO₂, ресурсы, отходы</td><td>Нужны целевые цифры</td></tr>
+    <tr><td><b>A</b> — достижимый</td><td>На текущих линиях Агропроминвеста</td><td>Подтвердить реальные линии (раздел 3)</td></tr>
+    <tr><td><b>R</b> — релевантный</td><td>Запрос на ЗОЖ + эко-позиция бренда</td><td>Подтверждается разделами 4–5</td></tr>
+    <tr><td><b>T</b> — ограничен во времени</td><td>«Идея → полка» ≈ 2 месяца</td><td>Бенчмарк из CustDev <sup><a href="#r31">[31]</a></sup></td></tr>
+  </table></div>
+
+  <h3>Наши выводы</h3>
+  <div class="grid2">
+    <div class="concl"><b>1 · Рост ценовой.</b> Реально +9% сверх инфляции, в натуре ≈ 0. Ставим на категории, растущие в натуре: сыры, кисломолочка, творог, десерты.</div>
+    <div class="concl"><b>2 · Площадка.</b> Агропроминвест (Бугуруслан) + «Северная Нива». Правило 1,5 ч выполняется впритык: 82–92 км по дорогам <sup><a href="#r23">[23]</a></sup> — нужен маршрут молоковоза.</div>
+    <div class="concl"><b>3 · Эко-ценность.</b> Ищем её в побочных потоках: сыворотка — 80–90% объёма молока в сыроделии <sup><a href="#r21">[21]</a></sup>. Упаковочные ходы «ЭкоНивы» уже заняты.</div>
+    <div class="concl"><b>4 · Сегмент.</b> Спрос поляризован, цена — главный барьер. Бренд позиционирует себя как «средний / средний+» <sup><a href="#r14">[14]</a></sup>. Эко-эффект доказываем цифрами.</div>
+  </div>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section id="s3">
+  <span class="slide-tag">Слайд 3</span>
+  <h2><span class="num">3 ·</span> CustDev vs Агропроминвест</h2>
+  <p class="lead"><b>Главный вывод:</b> у конкурента сыворотка — отход, у «ЭкоНивы» — сырьё.</p>
+
+  <div class="grid2">
+    <div>
+      <h3>CustDev: лидер молочного рынка ЧО <span class="muted">(интервью, обезличен)</span> <sup><a href="#r31">[31]</a></sup></h3>
+      <div class="tbl"><table>
+        <tr><th>Параметр</th><th>Данные</th></tr>
+        <tr><td>Сырьё</td><td>Своя ферма и своё зерно; 85–90 т сырого молока в сутки</td></tr>
+        <tr><td>Ассортимент</td><td>Молоко, кефир, ряженка, сметана, творог, творожная масса, сырки, сгущёнка, мороженое, йогурты; сыры выпускать не планируют</td></tr>
+        <tr><td>Оборудование</td><td>Полная автоматизация; сепаратор ПУМА, гомогенизатор «Буффало» для сметаны; отдельный танк под каждый вкус</td></tr>
+        <tr><td>Контроль</td><td>Лаборатория на каждую партию; кислотность титруют с фенолфталеином</td></tr>
+        <tr><td>Прослеживаемость</td><td>Сепарация учитывается во «ВетИС.Меркурий» — государственной системе ветсертификации</td></tr>
+        <tr><td>Наполнители</td><td>12% объёма йогуртов</td></tr>
+        <tr><td>Безлактозное молоко</td><td>С лактазой; при непереносимости белка не подходит</td></tr>
+        <tr><td>Скорость запуска</td><td>«Идея → полка» — 2 месяца (сырники вслед за «Талицким»)</td></tr>
+        <tr><td>Главный конкурент (по их мнению)</td><td>«Росмол»</td></tr>
+        <tr><td>Каналы</td><td>Яндекс Маркет, Озон Фреш, заказы сетей, «Лента», «Пятёрочка», «Красное&nbsp;&amp;&nbsp;Белое»</td></tr>
+      </table></div>
+      <div class="card kraft">
+        <img class="inline" src="img/bidony.webp" alt="Бидоны с пролитым молоком" style="max-height:140px;object-fit:contain;mix-blend-mode:multiply">
+        <p style="margin:8px 0 0"><b>Отходы.</b> Обрат идёт на сухое молоко. Единственный отход — творожная сыворотка: из 6 т молока выходит 1–1,2 т творога и 4,8–5 т сыворотки. Её сливают в водоканал без очистки. Перерабатывать не готовы: сушка и изолят сложны, спрос в области, по их мнению, низкий.</p>
+        <p style="margin:8px 0 0"><b>Отношение к экологии.</b> Экологичность «ЭкоНивы» считают маркетингом: ГОСТы для всех одинаковы. Углеродный след не считают.</p>
+      </div>
+      <div class="flag info">Наше наблюдение: «танк под каждый вкус» при разном спросе даёт излишки массы.</div>
+    </div>
+    <div>
+      <h3>Агропроминвест · ГК «ЭкоНива» <span class="muted">(ИНН 5638073182)</span></h3>
+      <div class="tbl"><table>
+        <tr><th>Параметр</th><th>Данные</th><th></th></tr>
+        <tr><td>Профиль по заданию</td><td>100 т/день, вытяжные сыры, ~50 SKU (средние за январь–июнь 2026)</td><td><sup><a href="#r1">[1]</a></sup></td></tr>
+        <tr><td>Продукция и планы</td><td>Моцарелла, сулугуни, сливочное масло; расширение со 100 до 200 т молока в сутки (07.2025)</td><td><sup><a href="#r16">[16]</a></sup></td></tr>
+        <tr><td>Юрлицо</td><td>ООО «Агропроминвест», ОГРН 1185658003409; Бугуруслан, Пилюгинское ш., зд. 29</td><td><sup><a href="#r15">[15]</a></sup></td></tr>
+        <tr><td>Владелец</td><td>ООО «Эконива-Продукты Питания», 100%</td><td><sup><a href="#r15">[15]</a></sup></td></tr>
+        <tr><td>ОКВЭД</td><td>Основной — 10.51.2 (масло); дополнительные: молоко и сливки, сыры, сыворотка, лактоза, казеин (10.51.9), мороженое</td><td><sup><a href="#r15">[15]</a></sup></td></tr>
+        <tr><td>Финансы 2025</td><td>Выручка 1,48 млрд ₽ (+89%), убыток ≈ −220 млн ₽; штат 80 человек</td><td><sup><a href="#r15">[15]</a></sup></td></tr>
+      </table></div>
+      <p class="muted">ОКВЭД — разрешённые виды деятельности, а не работающие линии; реальное оборудование подтверждаем у компании.</p>
+
+      <h3>Сырьё и логистика</h3>
+      <div class="tbl"><table>
+        <tr><th>Звено</th><th>Значение</th><th></th></tr>
+        <tr><td>«Северная Нива»</td><td>500 т молока в сутки (задание); адрес: д. Жмакино, Северный р-н</td><td><sup><a href="#r1">[1]</a><a href="#r18">[18]</a></sup></td></tr>
+        <tr><td>Жмакино → завод</td><td>91,9 км по дорогам, 1 ч 24 мин легковым</td><td><sup><a href="#r23">[23]</a></sup></td></tr>
+        <tr><td>Курская Васильевка (комплекс в Северном р-не, строится: 3,8 тыс. голов, &gt;120 т/сут <sup><a href="#r52">[52]</a></sup>) → завод</td><td>82,5 км, 1 ч 19 мин легковым</td><td><sup><a href="#r23">[23]</a></sup></td></tr>
+        <tr><td>Молоковоз при 60 км/ч</td><td>1 ч 23 мин – 1 ч 32 мин при лимите 1,5 ч</td><td>расчёт</td></tr>
+        <tr><td>Завод → Челябинск</td><td>723 км по дорогам, ~10 ч легковым</td><td><sup><a href="#r23">[23]</a></sup></td></tr>
+      </table></div>
+      <div class="flag"><b>Правило 1,5 ч — впритык.</b> В документе команды было 55–60 км — это расстояние по прямой. По дорогам 82–92 км. Нужны точный адрес фермы-поставщика и маршрут молоковоза в Яндекс Картах (скриншот — в приложение).</div>
+
+      <h3>Производственная база ГК <span class="muted">(задание, стр. 12)</span> <sup><a href="#r1">[1]</a></sup></h3>
+      <div class="tbl"><table>
+        <tr><th>Завод</th><th>Регион</th><th>Мощность</th><th>Профиль</th></tr>
+        <tr><td>1 · Медынь (МосМедыньАгропром)</td><td>Калужская</td><td class="n">450 т/день</td><td>Базовая переработка, ~65 SKU</td></tr>
+        <tr><td>2 · Аннинский молочный завод</td><td>Воронежская</td><td class="n">550 т/день</td><td>Ультрапастеризация, ~55 SKU</td></tr>
+        <tr><td>3 · Сыродельный завод</td><td>Воронежская</td><td class="n">70 т/день</td><td>Полутвёрдые сыры</td></tr>
+        <tr><td><b>4 · Агропроминвест</b></td><td>Оренбургская</td><td class="n">100 т/день</td><td>Вытяжные сыры, ~50 SKU</td></tr>
+        <tr><td>5 · Молочный перерабатывающий завод</td><td>Новосибирская</td><td class="n">1 150 т/день</td><td>К открытию в 2026</td></tr>
+      </table></div>
+      <p class="muted">Поставщики сырья: «ЭкоНиваАгро» — 1 640 т/сут., «Калужская Нива» — 800, «Сибирская Нива» — 430, «Ока Молоко» — 390, «Северная Нива» — 500.</p>
+
+      <h3>Побочные потоки — кандидаты на сырьё</h3>
+      <div class="tbl"><table>
+        <tr><th>Производство</th><th>Поток</th><th>Масштаб</th></tr>
+        <tr><td>Сыры</td><td>Подсырная сыворотка</td><td>80–90% объёма молока: из 10 л ~9 л <sup><a href="#r21">[21]</a></sup></td></tr>
+        <tr><td>Творог</td><td>Творожная сыворотка</td><td>из 6 т молока 4,8–5 т <sup><a href="#r31">[31]</a></sup></td></tr>
+        <tr><td>Масло</td><td>Пахта</td><td>—</td></tr>
+        <tr><td>Молоко и сливки</td><td>Обрат</td><td>—</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <h3>Упаковка: челябинский бренд и «ЭкоНива»</h3>
+  <div class="grid2">
+    <div>
+      <div class="tbl"><table>
+        <tr><th>Маркировка</th><th>Где применяется</th><th>Свойства и переработка</th></tr>
+        <tr><td>PET 1</td><td>Бутылки</td><td>Почти идеальна для переработки</td></tr>
+        <tr><td>HDPE 2 / LDPE 4</td><td>Крышки</td><td>Перерабатываются</td></tr>
+        <tr><td>PP 5</td><td>Этикетки, творожная масса, сырки</td><td><b>Пищевой и термостойкий</b>: выдерживает больше 100 °C при норме до 80 °C у большинства пластиков <sup><a href="#r20">[20]</a></sup>. Перерабатывается, но физлицу сдать сложно: нужны партии в несколько тонн <sup><a href="#r19">[19]</a></sup></td></tr>
+        <tr><td>C/PAP 81</td><td>Коробки</td><td>Картон + плёнка; нужны специализированные предприятия, в большинстве регионов уходит на свалку</td></tr>
+      </table></div>
+      <p class="src-note">Материалы — из CustDev-интервью <sup><a href="#r31">[31]</a></sup>; «ЭкоНива» во многом использует такие же.</p>
+    </div>
+    <div>
+      <div class="card" style="display:flex;gap:14px;align-items:flex-start">
+        <img src="img/butylka.webp" alt="Бутылка молока на лугу" style="width:110px;height:150px;object-fit:cover;border-radius:12px;flex:none">
+        <div>
+          <p style="margin:0 0 8px"><b>rПЭТ-бутылки.</b> С 02.10.2024 — 1-литровая бутылка пастеризованного молока с вторичным пластиком до 25% (гранулы Vivilen, СИБУР), «МосМедыньАгропром»; кефир и ряженка в белой rПЭТ-бутылке — на испытаниях <sup><a href="#r10">[10]</a><a href="#r11">[11]</a><a href="#r12">[12]</a></sup>.</p>
+          <p style="margin:0 0 8px"><b>Пюр-Пак (C/PAP 81).</b> Многослойная картонная тара для ультрапастеризованного и органического молока, линейка оборудования Galdy <sup><a href="#r13">[13]</a></sup>.</p>
+          <p style="margin:0"><b>«Честный литр».</b> Фасовка по 1 л и 1 кг без даунсайзинга: недолив в стандартную упаковку ведёт к перерасходу тары <sup><a href="#r14">[14]</a></sup>.</p>
+        </div>
+      </div>
+      <div class="card kraft"><b>Итог:</b> материалы у всех похожи, эко-ходы в таре у «ЭкоНивы» уже заняты — новая эко-ценность должна быть в самом продукте.</div>
+    </div>
+  </div>
+
+  <h3>Правило 3R и проверенная гипотеза</h3>
+  <div class="grid3">
+    <div class="card"><b>Reduce</b> — меньше ресурсов и отходов.</div>
+    <div class="card"><b>Reuse</b> — рециклинг воды, многоразовая тара.</div>
+    <div class="card"><b>Recycle</b> — вторичная переработка.</div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th style="width:18%">Гипотеза</th><td>Цветовой индикатор на упаковке показывает соблюдение условий хранения.</td></tr>
+    <tr><th>Факты</th><td>Фенолфталеин розовеет только в щелочной среде (pH выше ~8,2). Свежее (pH ~6,6) и прокисшее молоко для него одинаково кислые. МАИР относит фенолфталеин к группе 2B — для контакта с едой он не годится <sup><a href="#r22">[22]</a></sup>.</td></tr>
+    <tr><th>Альтернативы</th><td>«Умные этикетки» на натуральных красителях (антоцианы), индикаторы «время–температура».</td></tr>
+    <tr><th>Итог</th><td><span class="badge bad">Отклонена</span> Рассматриваем QR-код с датой надоя, видом обработки и эко-пользой продукта.</td></tr>
+  </table></div>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section id="s4">
+  <span class="slide-tag next">Следующий слайд · черновик</span>
+  <h2><span class="num">4 ·</span> Рынок Челябинской области</h2>
+  <p class="lead">Область потребляет больше молока, чем производит, сырьё на Урале дорожает быстрее всех округов, а интерес к базовой молочке растёт быстрее, чем по стране.</p>
+
+  <div class="card"><div class="grid4">
+    <div class="stat"><b>3,38 млн</b><span>жителей на 01.01.2025; Челябинск — 1,18 млн; горожан 82,5% <sup><a href="#r24">[24]</a><a href="#r25">[25]</a><a href="#r26">[26]</a></sup></span></div>
+    <div class="stat"><b>351,9 тыс. т</b><span>молока во всех хозяйствах, 2024 (−4,2%); 53,5% — хозяйства населения <sup><a href="#r27">[27]</a></sup></span></div>
+    <div class="stat"><b>164,7 тыс. т</b><span>товарного молока, 2024 (−6,7%), 36-е место в РФ <sup><a href="#r28">[28]</a></sup></span></div>
+    <div class="stat"><b>83,7 тыс.</b><span>коров, 2024 (−9%); 5 014 кг на корову (2023) <sup><a href="#r28">[28]</a></sup></span></div>
+  </div></div>
+  <p>В 2026 году производство пошло вверх: I квартал +13% <sup><a href="#r29">[29]</a></sup>, у сельхозорганизаций и КФХ за январь–апрель +9,3% <sup><a href="#r30">[30]</a></sup> <span class="badge info">региональные СМИ</span>.</p>
+
+  <h3>Баланс молока области</h3>
+  <div class="tbl"><table>
+    <tr><th>Показатель</th><th>При 206 кг на душу (УрФО, 2022)</th><th>При 250 кг на душу (Россия, 2024)</th></tr>
+    <tr><td>Потребность области</td><td class="n">~697 тыс. т</td><td class="n">~846 тыс. т</td></tr>
+    <tr><td>Покрытие всем производством (351,9 тыс. т)</td><td class="n">~50%</td><td class="n">~42%</td></tr>
+    <tr><td>Покрытие товарным молоком (164,7 тыс. т)</td><td class="n">~24%</td><td class="n">~19%</td></tr>
+  </table></div>
+  <p class="src-note">Расчёт команды: население <sup><a href="#r24">[24]</a></sup> × потребление на душу <sup><a href="#r32">[32]</a></sup>. Потребление по самой области в открытых источниках не найдено — это допущение (см. «Гипотезы»). Молоко хозяйств населения в основном не попадает в розницу, поэтому для рынка важнее строка «товарное».</p>
+  <div class="flag info"><b>Вывод:</b> собственным товарным молоком область закрывает лишь около пятой части потребления. Рынок держится на переработке и ввозе — место для продукта извне есть.</div>
+
+  <h3>Сырьё и цены: Урал против страны</h3>
+  <div class="grid2">
+    <div class="card">
+      <b>Сырьё дорожает быстрее всего</b>
+      <p style="margin:6px 0 0">Цена сырого молока у сельхозорганизаций, июнь 2025 к июню 2024: <b>УрФО +32,6%</b> при +23,4% по России. Производство в сельхозорганизациях за 1П 2025: <b>УрФО −1,3%</b>, Приволжский ФО (Оренбургская обл.) <b>+5,6%</b>, Россия +2,9% <sup><a href="#r9">[9]</a></sup>.</p>
+    </div>
+    <div class="card">
+      <b>Полка УрФО к средней по России, 04.08.2025</b>
+      <div class="tbl" style="margin-top:6px"><table>
+        <tr><td>Творог</td><td class="n">+3,8%</td></tr>
+        <tr><td>Сыры</td><td class="n">+3,4%</td></tr>
+        <tr><td>Молоко ультрапастеризованное</td><td class="n">+3,3%</td></tr>
+        <tr><td>Молоко пастеризованное</td><td class="n">−2,0%</td></tr>
+        <tr><td>Сметана</td><td class="n">−3,6%</td></tr>
+      </table></div>
+      <p class="src-note">Росстат через обзор Кубанского СИКЦ <sup><a href="#r9">[9]</a></sup>.</p>
+    </div>
+  </div>
+  <div class="flag info"><b>Вывод:</b> на Урале молока становится меньше и оно дорожает, а соседний ПФО (где завод №4) наращивает производство. Поставка из Оренбургской области в Челябинскую логична экономически. Творог и сыры на полке УрФО уже дороже среднего — покупатель привык платить за них больше.</div>
+
+  <h3>Спрос по поиску: Челябинская область против России</h3>
+  <p>Выгрузка Яндекс Wordstat команды: 79 запросов, 10.2024–09.2026 <sup><a href="#r33">[33]</a></sup>. Поиск показывает интерес, а не покупки.</p>
+  <div class="tbl"><table>
+    <tr><th>Запрос</th><th>Рост за год, ЧО</th><th>Рост за год, РФ</th><th>Доля в поиске ЧО / РФ</th></tr>
+    <tr><td>творог</td><td class="n">+18%</td><td class="n">+14%</td><td class="n">×1,13</td></tr>
+    <tr><td>сыр</td><td class="n">+13%</td><td class="n">+8%</td><td class="n">×1,10</td></tr>
+    <tr><td>сметана</td><td class="n">+11%</td><td class="n">+6%</td><td class="n">×1,16</td></tr>
+    <tr><td>молоко</td><td class="n">+10%</td><td class="n">+5%</td><td class="n">×1,10</td></tr>
+    <tr><td>кефир</td><td class="n">+10%</td><td class="n">+6%</td><td class="n">×1,17</td></tr>
+    <tr><td>сливочное масло</td><td class="n">+2%</td><td class="n">−6%</td><td class="n">×1,02</td></tr>
+  </table></div>
+  <p class="src-note">Все 9 базовых категорий в ЧО растут быстрее РФ. Модель команды по 48 надёжным запросам: рост в ЧО ≈ 1,01 × рост в РФ + 5,5 п.п. (R² = 0,77) <sup><a href="#r34">[34]</a></sup>.</p>
+
+  <h3>Каналы продаж</h3>
+  <div class="grid3">
+    <div class="card"><b>Сети</b><br>«Пятёрочка», «Монетка» и «Магнит» по данным Челябинского УФАС занимали больше 25% продуктовой розницы в ряде территорий области (2019–2021) <sup><a href="#r35">[35]</a></sup> <span class="badge warn">старые данные</span></div>
+    <div class="card"><b>Онлайн</b><br>«Доставку продуктов» в ЧО ищут вдвое реже среднего (×0,48, −9% за год), «ВкусВилл» — ×0,21 <sup><a href="#r33">[33]</a></sup>. При этом по России онлайн-продажи молочки за 2025 год выросли на 31,5% в деньгах <sup><a href="#r3">[3]</a></sup>.</div>
+    <div class="card"><b>«ЭкоНива» в регионе</b><br>Своего производства и фирменных магазинов в ЧО нет. Запрос «эконива»: индекс 16 в ЧО и 9,6 в Магнитогорске при 119 в Оренбургской области и 143 в Москве <sup><a href="#r33">[33]</a></sup>.</div>
+  </div>
+
+  <h3>Выводы по рынку</h3>
+  <div class="grid2">
+    <div class="concl"><b>Дефицит.</b> Своё товарное молоко покрывает ~20% потребления области — продукту извне есть место.</div>
+    <div class="concl"><b>Сырьё против нас — и за нас.</b> На Урале сырьё +32,6% и производство падает; в ПФО растёт. Площадка в Оренбургской области — плюс.</div>
+    <div class="concl"><b>Спрос.</b> Интерес к базовой молочке в ЧО растёт на ~5 п.п. быстрее страны; творог и сыр — лидеры.</div>
+    <div class="concl"><b>Бренд неизвестен.</b> Запуск должен строить узнаваемость с нуля: сети и полка важнее онлайна.</div>
+  </div>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section id="s5">
+  <span class="slide-tag next">Следующий слайд · черновик</span>
+  <h2><span class="num">5 ·</span> Целевая аудитория и потребители</h2>
+  <p class="lead">Люди хотят питаться правильно, но упираются в цену. В Челябинской области молочка — часть домашней кухни, а белковый интерес растёт быстрее, чем по стране.</p>
+
+  <h3>Россия: как питаются и чему верят</h3>
+  <p>АЦ ВЦИОМ, доклад «Идеальная тарелка»: интернет-опрос 3 200 россиян, май 2026, погрешность до ±2% <sup><a href="#r36">[36]</a></sup>. <span class="badge warn">доклад поддержан «Логикой молока»</span> — цифры опроса используем, оценки пользы молочки — с этой оговоркой.</p>
+  <div class="card"><div class="grid4">
+    <div class="stat"><b>92%</b><span>считают тему питания важной</span></div>
+    <div class="stat"><b>75%</b><span>стараются питаться правильно; 58% говорят, что это сложно</span></div>
+    <div class="stat"><b>61%</b><span>называют главным барьером дороговизну</span></div>
+    <div class="stat"><b>54%</b><span>соблюдали ограничения в питании за полгода</span></div>
+    <div class="stat"><b>71%</b><span>хотят снизить быстрые углеводы</span></div>
+    <div class="stat"><b>82%</b><span>употребляют молочные продукты</span></div>
+    <div class="stat"><b>52%</b><span>предпочитают местных производителей; в столицах — 32%</span></div>
+    <div class="stat"><b>55%</b><span>18–24-летних берут информацию из соцсетей</span></div>
+  </div></div>
+  <div class="grid2">
+    <div class="card"><b>Кому доверяют в питании</b>
+      <div style="margin-top:8px">Интуиции и самочувствию — 55%<div class="bar"><i style="width:55%"></i></div></div>
+      <div style="margin-top:8px">Врачам — 45%<div class="bar"><i style="width:45%"></i></div></div>
+      <div style="margin-top:8px">Доказательной медицине — 40%<div class="bar"><i style="width:40%"></i></div></div>
+      <div style="margin-top:8px">Минздраву и Роспотребнадзору — 20%<div class="bar"><i style="width:20%"></i></div></div>
+    </div>
+    <div class="card"><b>ЗОЖ-аудитория</b> <span class="muted">(выводы экспертов доклада)</span>
+      <p style="margin:6px 0 0">Моложе и обеспеченнее среднего. Ориентир — «больше белка и овощей, меньше углеводов». Склонна демонизировать жирную молочку (масло, сметана, сливки), лактозу и глютен. Главный продуктовый тренд — высокобелковые продукты. Местное происхождение важнее на селе (58%) и на Дальнем Востоке (64%), слабее в столицах и у людей до 35 лет <sup><a href="#r36">[36]</a></sup>.</p>
+    </div>
+  </div>
+
+  <h3>Челябинская область: привычки по поиску</h3>
+  <p>Подзапросы Wordstat (30 дней): индекс = доля в ЧО к доле в РФ; 1,5 — на 50% чаще <sup><a href="#r33">[33]</a></sup>.</p>
+  <div class="grid3">
+    <div class="card"><b>Молочка — для домашней кухни</b><br>«Манник на кефире» ×1,72, «королевская ватрушка с творогом» ×1,62, «рисовая каша на молоке» ×1,43. Блины — реже: «блины на кефире» ×0,61.</div>
+    <div class="card"><b>Белок растёт быстрее страны</b><br>«Протеиновый коктейль» +59% (РФ +46%), индекс 141. «Греческий йогурт» +95% (РФ +78%). «Безлактозное молоко» +47% (РФ +31%). Но «скир» ×0,64 и «протеиновый йогурт» ×0,74 — новые форматы пока нишевые.</div>
+    <div class="card"><b>Натуральность — да, «фермерское» — нет</b><br>«Натуральное молоко» +19% (РФ +2%). «Фермерское молоко» −15% и ищется вдвое реже среднего (×0,49).</div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Сезонность в ЧО</th><th>Пик</th><th>Индекс к среднему месяцу</th></tr>
+    <tr><td>Мороженое</td><td>июнь</td><td class="n">1,71</td></tr>
+    <tr><td>Кефир</td><td>февраль</td><td class="n">1,17</td></tr>
+    <tr><td>«Перекус в школу» (+10% в ЧО при +2% в РФ)</td><td>сентябрь</td><td class="n">3,64</td></tr>
+  </table></div>
+
+  <h3>Что это значит для выбора продукта</h3>
+  <div class="grid2">
+    <div class="concl"><b>Цена решает.</b> 61% упираются в дороговизну — продукт должен быть в среднем / среднем+ сегменте, а не в премиуме.</div>
+    <div class="concl"><b>Белок — да, но знакомым форматом.</b> Белковый интерес в ЧО выше среднего, а новые слова (скир) пока не прижились.</div>
+    <div class="concl"><b>Говорить «натурально», а не «фермерски».</b> Так ищут в регионе.</div>
+    <div class="concl"><b>Доверие через людей, а не через лозунги.</b> Официальным рекомендациям верят 20%, молодёжь — соцсетям: нужны понятные факты и инфлюенсеры.</div>
+  </div>
+  <p class="muted">Сегменты ЦА в Челябинской области пока не измерены — они вынесены в <a href="#hyp">гипотезы</a> вместе со способом проверки.</p>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section id="s6">
+  <span class="slide-tag next">Следующий слайд · черновик</span>
+  <h2><span class="num">6 ·</span> Конкуренты в Челябинской области</h2>
+  <p class="lead">Рынок держат местные переработчики базовой молочки и федеральные бренды. Эко-позиционирования у местных мы не видим, «ЭкоНиву» в регионе почти не знают.</p>
+
+  <h3>Местные переработчики</h3>
+  <div class="tbl"><table>
+    <tr><th>Компания</th><th>Город</th><th>Группа</th><th>Переработка 2023, тыс. т</th></tr>
+    <tr><td>АО «Чебаркульское молоко»</td><td>Чебаркуль</td><td>ГК «РосМол»</td><td class="n">64,5</td></tr>
+    <tr><td>Челябинский городской молочный комбинат</td><td>Челябинск</td><td>ГК «РосМол»</td><td class="n">—</td></tr>
+    <tr><td>Магнитогорский молочный комбинат</td><td>Магнитогорск</td><td>ГК «РосМол»</td><td class="n">—</td></tr>
+    <tr><td>ООО «Подовинновское молоко» (своя ферма СПК «Подовинное»)</td><td>Южноуральск</td><td>—</td><td class="n">25,5</td></tr>
+    <tr><td>ООО «Саткинский молочный завод»</td><td>Сатка</td><td>—</td><td class="n">7,1</td></tr>
+    <tr><td>ООО «Оптовые решения»</td><td>Еманжелинск</td><td>—</td><td class="n">3,3</td></tr>
+    <tr><td>ООО «Старовер»</td><td>Миасс</td><td>—</td><td class="n">3,2</td></tr>
+    <tr><td>Афанасьевский маслозавод</td><td>Челябинск</td><td>—</td><td class="n">2,0</td></tr>
+    <tr><td>АО «Копейский молочный завод»; Златоустовский МЗ; Уральский маслозавод (Озёрск); фабрика «Фрост» (мороженое)</td><td>—</td><td>—</td><td class="n">—</td></tr>
+  </table></div>
+  <p class="src-note">Справочник молочной отрасли Milknews / Союзмолоко <sup><a href="#r28">[28]</a></sup>. Прочерк — объём в справочнике не раскрыт.</p>
+
+  <h3>Узнаваемость: запросов в месяц в ЧО</h3>
+  <div class="tbl"><table>
+    <tr><th>Бренд / игрок</th><th>Тип</th><th>Запросов в месяц</th></tr>
+    <tr><td>«Простоквашино» («Логика молока»)</td><td>федеральный</td><td class="n">33 017 <span class="badge warn">всплеск: вероятно, фильм</span></td></tr>
+    <tr><td>«ВкусВилл» (СТМ)</td><td>сеть</td><td class="n">3 573</td></tr>
+    <tr><td>«Савушкин»</td><td>импорт, Беларусь</td><td class="n">1 673</td></tr>
+    <tr><td>«Домик в деревне»</td><td>федеральный</td><td class="n">1 427</td></tr>
+    <tr><td>«Чебаркульское молоко»</td><td>местный</td><td class="n">699</td></tr>
+    <tr><td><b>«ЭкоНива»</b></td><td>заказчик</td><td class="n"><b>208</b></td></tr>
+    <tr><td>Копейский молочный завод</td><td>местный</td><td class="n">109</td></tr>
+    <tr><td>Челябинский гормолкомбинат</td><td>местный</td><td class="n">81</td></tr>
+    <tr><td>Магнитогорский молкомбинат</td><td>местный</td><td class="n">50</td></tr>
+  </table></div>
+  <p class="src-note">Wordstat, среднее за 10.2025–09.2026 <sup><a href="#r33">[33]</a></sup>. Поисковый интерес ≠ доля полки.</p>
+
+  <h3>Что знаем из интервью с местным заводом</h3>
+  <div class="card">Работает «от поля до стола», запускает новинки за 2 месяца вслед за конкурентами, продаёт через сети и маркетплейсы, главным конкурентом считает «РосМол». Творожную сыворотку сливает без очистки, эко-повестку считает маркетингом (подробно — <a href="#s3">раздел 3</a>) <sup><a href="#r31">[31]</a></sup>.</div>
+
+  <h3>Выводы по конкурентам</h3>
+  <div class="grid2">
+    <div class="concl"><b>Базовая молочка занята.</b> Местные игроки и федеральные бренды держат молоко, кефир, сметану, творог — лобовая конкуренция там бессмысленна.</div>
+    <div class="concl"><b>Эко-ниша свободна.</b> У опрошенного лидера эко-повестки нет; полки на эко-заявления проверим обходом (см. гипотезы).</div>
+  </div>
+</section>
+
+<!-- ======================= 7 ======================= -->
+<section id="s7">
+  <span class="slide-tag next">Следующий слайд · черновик</span>
+  <h2><span class="num">7 ·</span> Экология: регион, правила, практики</h2>
+  <p class="lead">Челябинск — один из 12 городов федерального проекта «Чистый воздух». Абстрактный эко-интерес в поиске падает, практический — держится. Эко-ценность нужно показывать цифрами и понятными действиями.</p>
+
+  <h3>Регион</h3>
+  <div class="grid2">
+    <div class="card"><b>Воздух</b><br>Челябинск и Магнитогорск — среди 12 городов федерального проекта «Чистый воздух» с 2019 года. До конца 2026 года города должны снизить выбросы минимум на 20% <sup><a href="#r37">[37]</a></sup>.</div>
+    <div class="card"><b>Отходы</b><br>В области образуется около 1 млн т коммунальных отходов в год: пластик 10–14%, бумага и картон 15%, стекло 15%. В 2021 году сортировалось 50%, на переработку уходило 4%; план — 100% сортировки к 2025 году <sup><a href="#r38">[38]</a></sup> <span class="badge warn">данные 2021, итог плана не нашли</span></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Эко-запрос в Wordstat</th><th>ЧО</th><th>РФ</th><th>Тип</th></tr>
+    <tr><td>«раздельный сбор мусора»</td><td class="n">−32%</td><td class="n">−22%</td><td>абстрактный</td></tr>
+    <tr><td>«фандомат»</td><td class="n">−28%</td><td class="n">−30%</td><td>абстрактный</td></tr>
+    <tr><td>«углеродный след»</td><td class="n">−66%</td><td class="n">−55%</td><td>абстрактный</td></tr>
+    <tr><td>«куда сдать бутылки»</td><td colspan="2">индекс 159 (×1,26 к доле РФ)</td><td>практический</td></tr>
+    <tr><td>«переработка пластика»</td><td colspan="2">индекс 165 (×1,22)</td><td>практический</td></tr>
+    <tr><td>«молоко в стеклянной бутылке»</td><td class="n">+48%</td><td class="n">+35%</td><td>практический</td></tr>
+  </table></div>
+  <p class="src-note">Wordstat команды <sup><a href="#r33">[33]</a></sup>. Падение поиска не обязательно значит падение поведения: люди могли уже знать, куда сдавать.</p>
+
+  <h3>Правила игры</h3>
+  <div class="grid3">
+    <div class="card"><b>«Эко», «био», «зелёный»</b><br>С 1 сентября 2025 года эти слова на упаковке регулируются законом 349-ФЗ от 31.07.2025 <sup><a href="#r39">[39]</a><a href="#r40">[40]</a></sup>. Длина переходного периода в источниках расходится (см. «Расхождения»).</div>
+    <div class="card"><b>«Органический»</b><br>Только с сертификатом по 280-ФЗ <sup><a href="#r40">[40]</a></sup>.</div>
+    <div class="card"><b>«Углеродная единица»</b><br>Верифицированный результат климатического проекта, 1 т CO₂-экв (296-ФЗ). Говорить о «компенсации следа» можно только после погашения такой единицы <sup><a href="#r42">[42]</a></sup>.</div>
+  </div>
+
+  <h3>Как эко-ценность считают другие</h3>
+  <div class="tbl"><table>
+    <tr><th>Компания</th><th>Что сделано</th><th>Эффект в цифрах</th><th>Насколько верить</th></tr>
+    <tr><td>ЭкоНива</td><td>Молоко в бутылке с rPET (до 25%)</td><td>эффект не раскрыт</td><td>заявление компании <sup><a href="#r10">[10]</a></sup></td></tr>
+    <tr><td>Arla (скир)</td><td>Часть пластика ведёрка заменили картоном</td><td>−16 г пластика на шт., ~270 т в год, −30% CO₂</td><td>расчёт «на штуку × тираж» <sup><a href="#r46">[46]</a></sup></td></tr>
+    <tr><td>ВкусВилл</td><td>Аудит перерабатываемости упаковки СТМ</td><td>58% упаковки перерабатываемо</td><td>публичная методика <sup><a href="#r44">[44]</a></sup></td></tr>
+    <tr><td>«Логика молока»</td><td>Отказ от ПВХ, замена материалов</td><td>75% упаковки перерабатываемо</td><td>заявление CEO, методика не раскрыта <sup><a href="#r43">[43]</a></sup></td></tr>
+    <tr><td>PepsiCo, Рубцовский МЗ</td><td>Ультрафильтрация подсырной сыворотки</td><td>10 т КСБ в сутки, линия 136 млн ₽; CO₂ не посчитан</td><td>данные компании в СМИ <sup><a href="#r45">[45]</a></sup></td></tr>
+    <tr><td>Superfrau (США)</td><td>Напиток из кислой сыворотки</td><td>эко-эффект не раскрыт</td><td>СМИ <sup><a href="#r49">[49]</a></sup></td></tr>
+    <tr><td>ReGrained / Upcycled Food Association</td><td>Сертификация апсайклинга</td><td>требует долю апсайкл-сырья и объём отведённых отходов в год</td><td>внешний сертификат <sup><a href="#r50">[50]</a></sup></td></tr>
+  </table></div>
+
+  <h3>Ориентиры углеродного следа молока</h3>
+  <div class="tbl"><table>
+    <tr><th>Источник</th><th>кг CO₂-экв на кг молока</th><th>Комментарий</th></tr>
+    <tr><td>FAO, среднее по миру (2015)</td><td class="n">2,5</td><td><sup><a href="#r51">[51]</a></sup></td></tr>
+    <tr><td>Arla, фермы (2024–2025)</td><td class="n">1,08 → цель 0,9 к 2030</td><td><sup><a href="#r47">[47]</a></sup></td></tr>
+    <tr><td>Valio, фермы</td><td class="n">0,8–1,3</td><td>переработка, упаковка и логистика — 10–15% следа, остальное — ферма <sup><a href="#r48">[48]</a></sup></td></tr>
+  </table></div>
+
+  <h3>Выводы по экологии</h3>
+  <div class="grid2">
+    <div class="concl"><b>Регион чувствителен к экологии</b> (промышленный воздух), но эко-мотив покупателя — практический: «куда деть тару». Эко-ценность нужно объяснять действием, а не словом «углеродный след».</div>
+    <div class="concl"><b>Сильные кейсы посчитаны «на штуку × тираж».</b> Истории про побочные потоки без цифр (PepsiCo, Superfrau) — слабое место, его и закрывает номинация «Яков и Партнёры».</div>
+  </div>
+</section>
+
+<!-- ======================= 8 ======================= -->
+<section id="s8">
+  <span class="slide-tag next">Следующий слайд · черновик</span>
+  <h2><span class="num">8 ·</span> Смежные отрасли и аналоги</h2>
+  <p>Смежные отрасли из задания: напитки (кофе, энергетики), снеки и батончики, спортивное питание, fast food и HoReCa, детское питание <sup><a href="#r1">[1]</a></sup>. Карта связей активов «ЭкоНивы» и этих отраслей — в рабочем артефакте команды <sup><a href="#r34">[34]</a></sup>.</p>
+
+  <h3>Аналог: как воскресла комбуча</h3>
+  <p>Напиток с подоконников советских бабушек за 10 лет стал товаром сетей и маркетплейсов. Довод для продуктов из побочных потоков: вернуть «бабушкин» продукт через ЗОЖ, ностальгию, ребрендинг и новые каналы <sup><a href="#r2">[2]</a></sup>.</p>
+  <div class="tbl"><table>
+    <tr><th>Год</th><th>Что произошло</th><th>Источник</th></tr>
+    <tr><td>2000-е</td><td>Российский рынок продукт не принимал; «РусКвас» — первый промышленный производитель</td><td><sup><a href="#r53">[53]</a></sup></td></tr>
+    <tr><td>2016</td><td>Мировые продажи 1,06 млрд $; в России ~14,25 млн $; PepsiCo купила KeVita</td><td><sup><a href="#r54">[54]</a><a href="#r55">[55]</a></sup></td></tr>
+    <tr><td>2017–2018</td><td>В российском e-commerce 12 брендов, 9 российских; бутылка 0,5 л ~200 ₽</td><td><sup><a href="#r55">[55]</a><a href="#r56">[56]</a></sup></td></tr>
+    <tr><td>2025</td><td>«ВкусВилл»: продажи +16% г/г, регионы +27%, Москва +6%; рост на Wildberries и в «Магните»</td><td><sup><a href="#r57">[57]</a><a href="#r58">[58]</a></sup></td></tr>
+  </table></div>
+  <p>Что вернуло продукт: тренд на ЗОЖ, ностальгия, молодые предприниматели без «бабушкиного» образа, маркетплейсы и сети. Рост в регионах (+27%) сильнее, чем в Москве, — довод в пользу запуска вне столицы.</p>
+</section>
+
+<!-- ======================= SOURCES ======================= -->
+<section id="src">
+  <h2>Источники</h2>
+  <p class="muted">Первоисточники — задание кейса и данные «ЭкоНивы»; остальное второстепенно. Пометки: <span class="badge ok">открыт</span> — страницу открыли и сверили; <span class="badge info">база команды</span> — взято из аналитической базы команды с её оценкой; <span class="badge warn">сниппет / не открыт</span> — проверено только по выдаче поиска или ссылка из документа команды.</p>
+  <ol class="src">
+    <li id="r1">Задание кейса «Накормить будущее», кейс-чемпионат «Ключ» 2026/27 (ВШЭ, ГК «ЭкоНива», «Яков и Партнёры»), файл «Кейс-направление_регион_26_27.pdf». <span class="badge ok">первоисточник</span></li>
+    <li id="r2">Рабочий документ команды «Проблема эконива.docx», 20.10.2026.</li>
+    <li id="r3">Коммерсантъ. Продажи молочных продуктов в 2025 году выросли в натуральном и денежном выражении, 02.03.2026. <a href="https://www.kommersant.ru/doc/8477985">kommersant.ru/doc/8477985</a> <span class="badge ok">открыт</span></li>
+    <li id="r4">Коммерсантъ. Розничные продажи молочной продукции IX.2024–VIII.2025 −2,8% (Nielsen). <a href="https://www.kommersant.ru/doc/8141123">kommersant.ru/doc/8141123</a> <span class="badge warn">не открыт</span></li>
+    <li id="r5">DairyNews со ссылкой на «Коммерсантъ»: продажи упали на 2,8% за год. <a href="https://dairynews.today/kz/news/rynok-molochnoy-produktsii-v-rossii-prodolzhaet-sokrashchatsya-prodazhi-upali-na-2-8-za-god.html">dairynews.today</a> <span class="badge warn">не открыт</span></li>
+    <li id="r6">Банк России. Инфляция и ключевая ставка, 2025 (Росстат, Банк России). <a href="https://www.cbr.ru/hd_base/infl/?UniDbQuery.Posted=True&amp;UniDbQuery.From=01.01.2025&amp;UniDbQuery.To=31.12.2025">cbr.ru/hd_base/infl</a> <span class="badge ok">открыт</span></li>
+    <li id="r7">Минсельхоз России. В 2024 году выросло производство молока, йогуртов и мороженого. <a href="https://mcx.gov.ru/press-service/news/v-2024-godu-vyroslo-proizvodstvo-moloka-yogurtov-i-morozhenogo/">mcx.gov.ru</a> <span class="badge warn">сниппет</span></li>
+    <li id="r8">Интерфакс. Россия увеличила выручку от экспорта молочной продукции (2025: &gt;$500 млн, +13%). <a href="https://www.interfax.ru/business/1105826">interfax.ru/business/1105826</a> <span class="badge warn">сниппет</span></li>
+    <li id="r9">Кубанский СИКЦ. «Российский и мировой рынки молока на 12.08.2025» (сводка Росстата, Минсельхоза, Союзмолока), вложение PDF. <span class="badge ok">открыт</span></li>
+    <li id="r10">ГК «ЭкоНива». «ЭкоНива» переходит на более экологичную упаковку, 02.10.2024. <a href="https://www.ekoniva-moloko.com/news/302">ekoniva-moloko.com/news/302</a> <span class="badge ok">открыт</span></li>
+    <li id="r11">Plastics.ru. «ЭкоНива» переходит на упаковку из переработанного пластика. <a href="https://plastics.ru/publications/news/molochnyy-kholding-ekoniva-perekhodit-na-upakovku-iz-pererabotannogo-plastika-/">plastics.ru</a> <span class="badge warn">не открыт</span></li>
+    <li id="r12">СИБУР Журнал. «ЭкоНива» переходит на упаковку из переработанного пластика. <a href="https://magazine.sibur.ru/publication/news/ekoniva-perekhodit-na-upakovku-iz-pererabotannogo-plastika-dlya-molochnoy-produktsii/">magazine.sibur.ru</a> <span class="badge warn">не открыт</span></li>
+    <li id="r13">ЯрАгроВУЗ. «Молочная продукция: от натуральной к органической» (PDF). <a href="https://yaragrovuz.ru/ck/img/portal/book/%D0%9C%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D1%8F,%20%D0%BE%D1%82%20%D0%BD%D0%B0%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BA%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9.pdf">yaragrovuz.ru</a> <span class="badge warn">не открыт</span></li>
+    <li id="r14">Retail.ru. Как «ЭкоНива» выстраивает доверие к бренду, 25.12.2022 (рекламный материал, erid LjN8Kb1E5). <a href="https://www.retail.ru/cases/kak-ekoniva-vystraivaet-doverie-k-brendu/">retail.ru</a> <span class="badge ok">открыт</span></li>
+    <li id="r15">Rusprofile. ООО «Агропроминвест» (ИНН 5638073182). <a href="https://www.rusprofile.ru/id/11351213">rusprofile.ru/id/11351213</a> <span class="badge ok">открыт</span></li>
+    <li id="r16">Южный Урал. Бугурусланский молочный комбинат скоро войдёт в холдинг «ЭкоНива», 05.07.2025. <a href="https://yuzh-ural.ru/ekonomika/buguruslanskij-molochnyj-kombinat-skoro-vojdet-v-molochnyj-holding-ekoniva/">yuzh-ural.ru</a> <span class="badge ok">открыт</span></li>
+    <li id="r17">«ЭкоНива-АПК». Северная Нива. <a href="https://ekoniva-apk.ru/severnaya-niva">ekoniva-apk.ru/severnaya-niva</a> <span class="badge warn">сниппет, без даты</span></li>
+    <li id="r18">Rusprofile. ООО «Северная Нива», д. Жмакино, Северный р-н. <a href="https://www.rusprofile.ru/id/3091736">rusprofile.ru/id/3091736</a> <span class="badge warn">сниппет</span></li>
+    <li id="r19">РазДельный Сбор. Пластик «5» — полипропилен (PP, ПП). <a href="https://rsbor-msk.ru/polipropilen-05-pp-pp/">rsbor-msk.ru</a> <span class="badge ok">открыт</span></li>
+    <li id="r20">Роскачество. Как использовать пластиковую упаковку без вреда. <a href="https://rskrf.ru/tips/eksperty-obyasnyayut/kak-ispolzovat-plastikovuyu-upakovku-bez-vreda/">rskrf.ru</a> <span class="badge ok">открыт</span></li>
+    <li id="r21">Tetra Pak. Dairy Processing Handbook — переработка сыворотки. <a href="http://dairyprocessinghandbook.tetrapak.com/ru/chapter/pererabotka-syvorotki">dairyprocessinghandbook.tetrapak.com</a> <span class="badge warn">сниппет</span></li>
+    <li id="r22">IARC Monographs. List of Classifications (фенолфталеин — группа 2B). <a href="https://monographs.iarc.who.int/list-of-classifications/">monographs.iarc.who.int</a> <span class="badge warn">справочный факт</span></li>
+    <li id="r23">Расчёт маршрутов команды: OSRM / OpenStreetMap, 20.10.2026 (Жмакино, Курская Васильевка, Бугуруслан Пилюгинское ш., Челябинск). <a href="https://router.project-osrm.org/route/v1/driving/52.7071979,54.2285796;52.4251722,53.5952256?overview=false">пример запроса</a> <span class="badge ok">расчёт</span></li>
+    <li id="r24">Урал-пресс-информ (Челябинскстат). Численность населения Челябинской области на 01.01.2025 — 3 383 188 чел. <a href="https://uralpress.ru/news/v-chelyabinskoy-oblasti-neznachitelno-sokratilas-chislennost-postoyannogo-naseleniya">uralpress.ru</a> <span class="badge warn">сниппет</span></li>
+    <li id="r25">Бюджет Челябинска для граждан (данные Челябинскстата): население Челябинска на 01.01.2025 — 1 176 770 чел. <a href="https://xn----9sbbkfbeushy2cg5e5eya.xn--p1ai/population">открыть</a> <span class="badge warn">сниппет</span></li>
+    <li id="r26">Урал-пресс-информ (Челябинскстат): городское население — 82,5%, 09.09.2025. <a href="https://uralpress.ru/news/naselenie-chelyabinskoy-oblasti-umenshaetsya-s-kazhdym-godom-2025-09-09">uralpress.ru</a> <span class="badge info">база команды</span></li>
+    <li id="r27">«Магнитогорский металл» (Челябинскстат). Итоги сельского хозяйства области 2024: 351,9 тыс. т, ЛПХ 53,5%. <a href="https://magmetall.ru/news/oblast/itogi-selskogo-khozyaystva-chelyabinskoy-oblasti-2024/">magmetall.ru</a> <span class="badge info">база команды; итог ~352 тыс. т сходится с [28]</span></li>
+    <li id="r28">Milknews / Союзмолоко. Справочник молочной отрасли: Челябинская область. <a href="https://data.milknews.ru/regions/chelyabinsk">data.milknews.ru</a> <span class="badge ok">открыт</span></li>
+    <li id="r29">АиФ Челябинск. В Челябинской области выросло производство молока (I кв. 2026). <a href="https://chel.aif.ru/society/v-chelyabinskoy-oblasti-vyroslo-proizvodstvo-moloka">chel.aif.ru</a> <span class="badge info">база команды</span></li>
+    <li id="r30">EAnews. Челябинская область хочет нарастить производство молока, 19.05.2026. <a href="https://eanews.ru/chelyabinsk/20260519162749/chelyabinskaya-oblast-hochet-narastit-proizvodstvo-moloka">eanews.ru</a> <span class="badge info">база команды</span></li>
+    <li id="r31">Собственное исследование: CustDev-интервью с представителем одного из лидеров молочного рынка ЧО (обезличен). Дата: [дд.мм.2026], должность: [__]. <span class="badge warn">добавить дату и протокол</span></li>
+    <li id="r32">Потребление молока на душу: УрФО — 206 кг (2022), 1economic.ru <a href="https://1economic.ru/lib/121165">1economic.ru/lib/121165</a>; Россия — рекорд 250 кг (2024), РСХБ через ТАСС <a href="https://finance.mail.ru/article/rossiya-v-2024-godu-obnovila-rekord-po-potrebleniyu-moloka-64526613/">finance.mail.ru</a>. <span class="badge info">база команды</span></li>
+    <li id="r33">Выгрузка Яндекс Wordstat команды «EkoNiva_Chelyabinsk_trendy.xlsx»: 79 запросов, 10.2024–09.2026, ЧО и РФ, регионы, подзапросы. <span class="badge info">первичные данные команды</span></li>
+    <li id="r34">Аналитическая база команды «ekoniva-chelyabinsk-analytics.html» и карта смежных отраслей (15–16.10.2026). <span class="badge info">база команды</span></li>
+    <li id="r35">Челябинское УФАС: доли торговых сетей «Пятёрочка», «Монетка», «Магнит». <a href="https://chel.fas.gov.ru/news/31082">chel.fas.gov.ru/news/31082</a> <span class="badge warn">сниппет, 2019–2021</span></li>
+    <li id="r36">АЦ ВЦИОМ при поддержке «Логики молока». Экспертно-аналитический доклад «Идеальная тарелка: в поисках национальной идеи здорового питания», май 2026 (вложение PDF). <span class="badge ok">открыт</span></li>
+    <li id="r37">Правительство России. Комплексные планы по снижению выбросов в городах проекта «Чистый воздух». <a href="http://government.ru/dep_news/55150/">government.ru/dep_news/55150</a> <span class="badge warn">сниппет</span></li>
+    <li id="r38">ТАСС. Все отходы ТКО в Челябинской области начнут сортировать к 2025 году, 26.07.2021. <a href="https://tass.ru/obschestvo/11986143">tass.ru/obschestvo/11986143</a> <span class="badge ok">открыт</span></li>
+    <li id="r39">ppt.ru. Обзор Федерального закона от 31.07.2025 № 349-ФЗ. <a href="https://ppt.ru/obzory/vstupaet-v-silu/federalnyy-zakon-31-07-2025-349-fz">ppt.ru</a> <span class="badge info">база команды</span></li>
+    <li id="r40">Российская газета. Больше не обманут: новые правила маркировки эко-продуктов, 08.07.2025. <a href="https://rg.ru/2025/07/08/bolshe-ne-obmanut.html">rg.ru</a> <span class="badge info">база команды</span></li>
+    <li id="r41">Sostav. Госдума приняла закон о новых правилах маркировки органических продуктов, 07.2025. <a href="https://www.sostav.ru/publication/gosduma-prinyala-zakon-o-novykh-pravilakh-markirovki-organicheskikh-produktov-76725.html">sostav.ru</a> <span class="badge info">база команды</span></li>
+    <li id="r42">ЦМСПИ. Понятие, виды и правовая природа единиц сокращения выбросов, март 2026 (вложение PDF). <a href="https://doi.org/10.65556/FYNW371">doi.org/10.65556/FYNW371</a> <span class="badge info">база команды</span></li>
+    <li id="r43">DairyNews. «Логика молока» увеличивает долю перерабатываемой упаковки до 75%. <a href="https://dairynews.today/kz/news/logika-moloka-uvelichivaet-dolyu-pererabatyvaemoy-upakovki-do-75.html">dairynews.today</a> <span class="badge info">база команды</span></li>
+    <li id="r44">new-retail.ru. Во ВкусВилле перерабатывается 58% упаковки. <a href="https://new-retail.ru/novosti/retail/vo_vkusville_pererabatyvaetsya_58_upakovki_produktov/">new-retail.ru</a> <span class="badge info">база команды</span></li>
+    <li id="r45">amic.ru. Рубцовский молочный завод запустил новые проекты, 2018. <a href="https://www.amic.ru/news/ekonomika/bezothodno-i-ekologichno-rubcovskiy-molochnyy-zavod-zapustil-novye-proekty-424108">amic.ru</a> <span class="badge info">база команды</span></li>
+    <li id="r46">Packaging Insights. Arla saves 270 tons of plastic annually with paper-based skyr bucket. <a href="https://packaginginsights.com/news/arla-saves-270-tons-of-plastic-annually-with-paper-based-skyr-bucket.html">packaginginsights.com</a> <span class="badge info">база команды</span></li>
+    <li id="r47">Arla Foods. How Arla farmers reduce dairy’s carbon footprint. <a href="https://arlafoods.com/sustainability/the-farms/how-arla-farmers-reduce-dairys-carbon-footprint/">arlafoods.com</a> <span class="badge info">база команды</span></li>
+    <li id="r48">Valio. Climate targets granted SBTi certification, 2021. <a href="https://www.valio.com/news/valios-climate-targets-granted-science-based-targets-certification-valios-goal-is-to-reset-milks-carbon-footprint-to-zero-by-2035/">valio.com</a> <span class="badge info">база команды</span></li>
+    <li id="r49">DairyReporter. Superfrau upcycled fizzy whey drink, 05.01.2023. <a href="https://www.dairyreporter.com/Article/2023/01/05/superfrau-targets-fun-but-functional-beverage-category-with-upcycled-fizzy-whey-drink/">dairyreporter.com</a> <span class="badge info">база команды</span></li>
+    <li id="r50">Food Dive. ReGrained’s flour earns upcycled food certification, 2021. <a href="https://www.fooddive.com/news/regraineds-flour-earns-upcycled-food-certification/601858/">fooddive.com</a> <span class="badge info">база команды</span></li>
+    <li id="r51">FAO и Global Dairy Platform: Climate change and the global dairy cattle sector (через DairyReporter, 2019). <a href="https://www.dairyreporter.com/Article/2019/02/04/FAO-and-Global-Dairy-Platform-publish-dairy-sector-climate-change-report">dairyreporter.com</a> <span class="badge info">база команды</span></li>
+    <li id="r52">EAnews. Крупный молочный комплекс построят в Оренбургской области («Курская Васильевка»), 24.08.2026. <a href="https://eanews.ru/orenburg/20260824174931/krupnyy-molochnyy-kompleks-postroyat-v-orenburgskoy-oblasti">eanews.ru</a> <span class="badge info">база команды</span></li>
+    <li id="r53">ВкусВилл Журнал. Первая комбуча в России. <a href="https://vkusvill.ru/media/journal/pervaya-kombucha-v-rossii-istoriya-postavshchika-vkusvilla.html">vkusvill.ru</a> <span class="badge warn">не открыт</span></li>
+    <li id="r54">Sostav. Чайный гриб приходит на смену Coca-Cola. <a href="https://www.sostav.ru/publication/chajnyj-grib-prikhodit-na-smenu-coca-cola-32313.html">sostav.ru</a> <span class="badge warn">не открыт</span></li>
+    <li id="r55">Sostav / Smartfetch. Чайный гриб идёт в онлайн. <a href="https://www.sostav.ru/publication/smartfetch-chajnyj-grib-idet-v-onlajn-32919.html">sostav.ru</a> <span class="badge warn">не открыт</span></li>
+    <li id="r56">АиФ. Симбиоз в бутылке: чайный гриб — самый модный напиток в США. <a href="https://aif.ru/health/food/simbioz_v_butylke_chaynyy_grib_samyy_modnyy_napitok_v_ssha">aif.ru</a> <span class="badge warn">не открыт</span></li>
+    <li id="r57">Т-Ж Секреты. Продажи комбучи в России. <a href="https://secrets.tbank.ru/novosti/prodazhi-kombuchi-v-rossii/">secrets.tbank.ru</a> <span class="badge warn">не открыт</span></li>
+    <li id="r58">Oborot.ru. Комбуча захватила Wildberries, «Магнит» и «ВкусВилл». <a href="https://oborot.ru/news/kombucha-zahvatila-wildberries-magnit-i-vkusvill-i246519.html">oborot.ru</a> <span class="badge warn">не открыт</span></li>
+    <li id="r59">DairyNews (Ведомости, NTech). Продажи высокобелковых молочных продуктов выросли почти втрое, 17.10.2025. <a href="https://dairynews.today/kz/news/prodazhi-vysokobelkovykh-molochnykh-produktov-v-rossii-vyrosli-pochti-vtroe.html">dairynews.today</a> <span class="badge info">база команды</span></li>
+    <li id="r60">DairyNews (Известия, NielsenIQ). Протеиновый бум: продажи обогащённых молочных продуктов выросли на 123%, 02.06.2025. <a href="https://dairynews.today/kz/news/proteinovyy-bum-prodazhi-obogashchennykh-molochnykh-produktov-v-rossii-vyrosli-na-123.html">dairynews.today</a> <span class="badge info">база команды</span></li>
+  </ol>
+</section>
+
+<!-- ======================= DIARY ======================= -->
+<section id="diary">
+  <h2>Дневник промптов <span class="muted">(для слайда об ИИ)</span></h2>
+  <div class="tbl"><table>
+    <tr><th style="width:11%">Дата</th><th style="width:12%">Инструмент</th><th style="width:20%">Для чего</th><th>Промпт</th><th style="width:22%">Как использовали результат</th></tr>
+    <tr><td>20.10.2026</td><td>Claude</td><td>Расчёт реального роста по Фишеру; оформление материалов команды</td><td><div class="prompt">«Посчитай с помощью аналитики от ЦБ, отметь источники и по формуле Фишера посчитай… оформи всё в удобный файл»</div></td><td>Расчёт перепроверен по cbr.ru — значения совпали; остальное — материалы команды</td></tr>
+    <tr><td>20.10.2026</td><td>Claude</td><td>Обратная связь по PSW и SWOT</td><td><div class="prompt">[запись в журнале команды обрезана — дописать]</div></td><td>[дописать]</td></tr>
+    <tr><td>15–16.10.2026</td><td>Claude</td><td>Выгрузка и обработка Wordstat, аналитическая база, карта смежных отраслей</td><td><div class="prompt">[промпты из файлов команды — приложить]</div></td><td>Сбор и обработка данных; выводы и требования к продукту — команда</td></tr>
+    <tr><td>20.10.2026</td><td>Claude Code</td><td>Вёрстка слайдов 1–2</td><td><div class="prompt">«Составь первые два слайда презентации-решения, где будет первый слайд приветственный красивый (by team Кибермосква2077), второй это свот, смарт, псв проблемы…»</div></td><td>ИИ сверстал и сократил тексты документа команды; команда переписала заголовок, ключевой вопрос, SWOT</td></tr>
+    <tr><td>20.10.2026</td><td>Claude Code</td><td>Слайд 3 и эко-стиль</td><td><div class="prompt">«Так, третий слайд результаты собственного исследования (раздел 6 из документа) + из оквэд сравнение с эконивой агропроминвест… Сделать как бы слайд на 4 части…»</div></td><td>ИИ сверстал сетку 2×2; команда правила тексты в редакторе</td></tr>
+    <tr><td>20.10.2026</td><td>Claude Code + веб-поиск</td><td>Проверка фактов, HTML-версия решения, PP 5</td><td><div class="prompt">«…параллельно собирай ХТМЛ, который содержит полное решение кейса… если видишь что факты из воздуха, плохо подтверждены или имеют плохой источник сразу говори…»</div></td><td>Найдены расхождения; формулировка про PP 5 — по Роскачеству</td></tr>
+    <tr><td>20.10.2026</td><td>Claude Code</td><td>Правки по первоисточникам</td><td><div class="prompt">«…«Северная Нива» — 500 т молока в сутки — это инфа из презентации. это первостепенный источник! оставь 500т…»</div></td><td>Данные задания восстановлены; −2,8% помечено «не из задания»</td></tr>
+    <tr><td>20.10.2026</td><td>Claude Code + веб-поиск</td><td>Разделы 4–8: рынок ЧО, ЦА, конкуренты, экология</td><td><div class="prompt">«…делаем все ДО матрицы выбора продуктов, задача тебе собрать оттуда релевантную информацию по рынку ЧО, ЦА ЧО, потребителях, конкурентах и экологии. не наваливай все в кучу… не бери лишнего, особенно что слабо подтвержденно, а где не хватает пиши гипотезы…»</div></td><td>ИИ отобрал данные из файлов команды, сверил с PDF (ВЦИОМ, СИКЦ), Milknews, cbr.ru и картами; слабое — в гипотезы. Выводы разделов — на утверждение команде</td></tr>
+  </table></div>
+  <p class="muted">Не использовали: консалтинговый отчёт и таблицу сегментации (цифры без первоисточников — сегменты вынесены в гипотезы), доклад Росконгресса «Мир-2026» (мало связи с регионом и категорией).</p>
+</section>
+
+<!-- ======================= HYPOTHESES ======================= -->
+<section id="hyp">
+  <h2>Гипотезы и что проверить</h2>
+  <p>Формат: считаем, что ___; проверим через ___; подтверждена, если ___. Здесь всё, чего не хватает данных, — в том числе сегменты ЦА и цифры из прошлых наработок без первоисточника.</p>
+
+  <h3>Целевая аудитория</h3>
+  <div class="hyp"><b class="h">Г1 · В ЧО есть пять сегментов ЦА.</b> Фитнес-прагматики; офисные сотрудники и ИТ; студенты и поколение Z; осознанные родители; туристы и автомобилисты (трасса М-5, Таганай, Тургояк).
+    <div class="row"><span>Откуда</span><span>Таблица сегментации из прошлых наработок; доли (28/26/18/16/12%) и LTV в ней — модель без данных, не используем</span><span>Как проверим</span><span>Опрос 100–150 жителей Челябинска и Магнитогорска + Wordstat по сегментным запросам</span><span>Подтверждена, если</span><span>Каждый сегмент ≥ 10% выборки и у него свой мотив покупки</span></div></div>
+  <div class="hyp"><b class="h">Г2 · Покупатель ЧО готов платить «средний+», но не премиум.</b>
+    <div class="row"><span>Откуда</span><span>61% — цена главный барьер [36]; бренд «средний / средний+» [14]; ориентир команды 119–139 ₽ за порцию — не проверен</span><span>Как проверим</span><span>Вопрос Ван Вестендорпа в опросе + полочный аудит цен за 100 г</span><span>Подтверждена, если</span><span>Диапазон приемлемой цены пересекается с ценой аналогов на полке</span></div></div>
+  <div class="hyp"><b class="h">Г3 · Местное происхождение в Челябинске важно меньше, чем в среднем по России.</b>
+    <div class="row"><span>Откуда</span><span>В столицах — 32% против 52% по стране, у молодых слабее [36]; данных по миллионникам и ЧО нет</span><span>Как проверим</span><span>Вопрос в опросе</span><span>Подтверждена, если</span><span>Доля «предпочитаю местных» в выборке &lt; 52%</span></div></div>
+
+  <h3>Рынок и каналы</h3>
+  <div class="hyp"><b class="h">Г4 · «ЭкоНивы» нет на полках ЧО.</b>
+    <div class="row"><span>Как проверим</span><span>Локатор магазинов, Самокат, Яндекс Лавка, Ozon Fresh, 3–5 сетей</span><span>Подтверждена, если</span><span>Ни одного SKU в регионе</span></div></div>
+  <div class="hyp"><b class="h">Г5 · Стартовые каналы — федеральные сети и дарксторы, а не онлайн-заказ.</b>
+    <div class="row"><span>Откуда</span><span>Сети с долей &gt;25% [35]; «доставку продуктов» ищут ×0,48 [33]; в прошлых наработках — «Жизньмарт», фитнес-клубы, АЗС на М-5 (без данных)</span><span>Как проверим</span><span>Опрос «где покупаете перекус»; актуальные доли сетей</span><span>Подтверждена, если</span><span>&gt; 50% выбирают сети или дарксторы</span></div></div>
+  <div class="hyp"><b class="h">Г6 · Потребление молочки на душу в ЧО ниже среднего по России.</b>
+    <div class="row"><span>Как проверим</span><span>Бюллетень Челябинскстата «Потребление основных продуктов питания»</span><span>Подтверждена, если</span><span>&lt; 250 кг на душу; тогда покрытие области — ближе к 50%</span></div></div>
+
+  <h3>Конкуренты</h3>
+  <div class="hyp"><b class="h">Г7 · Местные переработчики не делают эко-заявлений на упаковке.</b>
+    <div class="row"><span>Как проверим</span><span>Обход 3–5 магазинов: бренд, категория, эко-заявления, материал, цена за кг (шаблон — лист «Конкуренты» в xlsx команды)</span><span>Подтверждена, если</span><span>У местных брендов нет эко-заявлений с цифрами</span></div></div>
+  <div class="hyp"><b class="h">Г8 · В растущих белковых нишах ЧО конкурируют федеральные бренды.</b> Exponenta, Epica, Bombbar, «Мажитэль» / «Актуаль», «Хохланд протеин» (в ЧО ищут ×1,79 к РФ [33]).
+    <div class="row"><span>Откуда</span><span>Таблица сегментации; цены и составы в ней не проверены</span><span>Как проверим</span><span>Обход полок: белок и сахар на 100 г, подсластители, упаковка, цена</span><span>Подтверждена, если</span><span>Бренды есть на полке ЧО — тогда это и есть конкурентная рамка</span></div></div>
+
+  <h3>Экология и площадка</h3>
+  <div class="hyp"><b class="h">Г9 · Эко-мотив покупателя ЧО практический.</b> «Куда деть тару» важнее «углеродного следа».
+    <div class="row"><span>Откуда</span><span>Wordstat: практические запросы держатся, абстрактные падают [33]</span><span>Как проверим</span><span>Вопрос в опросе: выбор при равной цене — перерабатываемая упаковка или «−X кг CO₂»</span><span>Подтверждена, если</span><span>Практический аргумент выбирают чаще</span></div></div>
+  <div class="hyp"><b class="h">Г10 · Правило 1,5 ч выполняется для конкретной фермы-поставщика.</b>
+    <div class="row"><span>Как проверим</span><span>Точный адрес фермы «Северной Нивы», маршрут для грузовика в Яндекс Картах, скриншот</span><span>Подтверждена, если</span><span>Время молоковоза ≤ 1,5 ч</span></div></div>
+  <div class="hyp"><b class="h">Г11 · Агропроминвест сейчас не перерабатывает сыворотку.</b> Это база сравнения для эко-расчёта.
+    <div class="row"><span>Как проверим</span><span>Запрос у «ЭкоНивы»: корм, продажа, сушка или слив</span><span>Подтверждена, если</span><span>Сыворотка уходит в слив или на корм</span></div></div>
+
+  <h3>План команды</h3>
+  <div class="tbl"><table>
+    <tr><th>Этап</th><th>Кто</th><th>Шаги</th></tr>
+    <tr><td>1. Рынок ЧО</td><td>Степа</td><td>Челябинскстат: потребление на душу, ИПЦ по ЧО на молочку; выбор ценового сегмента</td></tr>
+    <tr><td>2. Конкуренты и смежные отрасли</td><td>Семён, Тимур</td><td>Полочный аудит 3–5 магазинов; карта «цена × эко-ценность»</td></tr>
+    <tr><td>3. Выбор продукта</td><td>Вся команда</td><td>Длинный список ≥ 10 идей → фильтр по 4 требованиям → матрица → один продукт</td></tr>
+    <tr><td>4. Концепция</td><td>Степа, Семён, Тимур, Иван</td><td>Название, ЦА, упаковка, технология на линиях Агропроминвеста, цена, ценности</td></tr>
+    <tr><td>5. Эко-расчёт</td><td>Семён, Тимур, Иван</td><td>Функциональная единица, границы (сырьё, переработка, упаковка, 723 км, утилизация), базовый сценарий, коэффициенты со ссылками</td></tr>
+    <tr><td>6. Запуск</td><td>Иван, Степа</td><td>CustDev 10–15 интервью с ЦА; каналы; этапы; метрики</td></tr>
+    <tr><td>7. Презентация</td><td>—</td><td>Сноски на каждом слайде; слайд об ИИ; репетиция в 8 минут</td></tr>
+  </table></div>
+</section>
+
+<!-- ======================= CHECK ======================= -->
+<section id="check">
+  <h2>Расхождения и проверка фактов</h2>
+  <p class="muted">Первоисточник — задание кейса и данные «ЭкоНивы»; при расхождении используем их. <span class="badge ok">✓</span> подтверждено · <span class="badge warn">⚠</span> расхождение или слабый источник · <span class="badge bad">✗</span> не используем.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:24%">Что</th><th style="width:52%">Что нашли</th><th style="width:24%">Статус и решение</th></tr>
+    <tr><td>Продажи в натуре −2,8%</td><td>В задании этой цифры нет (стр. 13 даёт +19,4% в деньгах). Это Nielsen за IX.2024–VIII.2025 [4][5]. «Честный знак» за весь 2025 год: +3% в натуре, +26% в деньгах [3]. Вывод «рост ценовой» верен в обоих случаях.</td><td><span class="badge warn">⚠ не из задания</span> Даём с периодом и источником</td></tr>
+    <tr><td>+5,1% / +5,0% / +16,6%</td><td>В задании без пояснения. Минсельхоз: это производство в тоннах за 2024 год к 2023 году (сыры 841 тыс. т, творог 474,5 тыс. т, мороженое 600 тыс. т) [7].</td><td><span class="badge ok">✓ база уточнена</span></td></tr>
+    <tr><td>Ферма → завод «55–60 км»</td><td>По дорогам (OSRM / OpenStreetMap): Жмакино → завод 91,9 км (1 ч 24 мин легковым), Курская Васильевка → завод 82,5 км (1 ч 19 мин). Молоковоз при 60 км/ч — 1 ч 23–32 мин. «55–60 км» — расстояние по прямой [23].</td><td><span class="badge warn">⚠ на грани 1,5 ч</span> Нужен адрес фермы и маршрут грузовика. Слайд 3 стоит поправить</td></tr>
+    <tr><td>Завод → Челябинск 720–727 км</td><td>OSRM: 723 км, ~10 ч легковым [23].</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>Инфляция 2025 по месяцам</td><td>Все 9 значений совпали с таблицей Банка России [6]. Агрегатор 1000bankov и копия документа ЦБ на asros.ru больше не нужны.</td><td><span class="badge ok">✓ первоисточник</span></td></tr>
+    <tr><td>«Северная Нива» 500 т/сут; Агропроминвест — вытяжные сыры, ~50 SKU</td><td>Задание, стр. 12 (средние за январь–июнь 2026) [1]. Сайт «ЭкоНива-АПК» в сниппете — ~370 т без даты [17]. Основной ОКВЭД завода — масло [15], пресса — моцарелла, сулугуни, масло [16]: с профилем задания не спорит.</td><td><span class="badge ok">✓ по заданию</span></td></tr>
+    <tr><td>Потребление молочки на душу</td><td>Четыре разных числа: 206 кг (УрФО, 2022) и 241–250 кг (Россия) [32], 261–272 кг «на потребителя» (ВЦИОМ), 335 кг (delprof). По ЧО — нет.</td><td><span class="badge warn">⚠</span> Даём диапазон 206–250 кг</td></tr>
+    <tr><td>Производство молока в ЧО</td><td>351,9 тыс. т — все хозяйства (2024), 367,2 — то же за 2023, 164,7 — товарное (2024). Это разные метрики, не противоречие [27][28].</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>Переходный период 349-ФЗ</td><td>ppt.ru: до 1 сентября 2030 года [39]; Sostav: до 1 января 2035 года [41]. Нужен текст закона на pravo.gov.ru.</td><td><span class="badge warn">⚠</span> Срок на слайд не выносим</td></tr>
+    <tr><td>«Честный литр»</td><td>Подтверждается, но источник — рекламный материал ТД «ЭкоНива» [14].</td><td><span class="badge warn">⚠ позиция компании</span></td></tr>
+    <tr><td>Доли торговых сетей в ЧО</td><td>Только сниппет Челябинского УФАС, данные 2019–2021 [35].</td><td><span class="badge warn">⚠ устарело</span> Обновить</td></tr>
+    <tr><td>Отходы ЧО (50% сортировки, 4% переработки)</td><td>Данные 2021 года, ТАСС [38]; выполнение плана 100% сортировки к 2025 году не нашли.</td><td><span class="badge warn">⚠ устарело</span></td></tr>
+    <tr><td>Комбуча (раздел 8)</td><td>Источники из документа команды, в этой версии не открывали [53–58].</td><td><span class="badge warn">⚠ не перепроверено</span></td></tr>
+    <tr><td>delprof («Деловой профиль»)</td><td>Таблица и текст статьи противоречат друг другу, нет даты публикации.</td><td><span class="badge bad">✗ не используем</span></td></tr>
+    <tr><td>Консалтинговый отчёт (прошлые наработки)</td><td>Цифры без первоисточника: «ЗАО Агропроминвест» (на деле ООО [15]), «индекс физобъёма 103,3%», «Жизньмарт &gt;30 точек», «62% выберут перерабатываемую упаковку», «65–70% эко-заявлений без доказательств», «оборачиваются на 12–18% быстрее».</td><td><span class="badge bad">✗ не используем</span> Идеи — в гипотезы</td></tr>
+    <tr><td>Таблица сегментации ЦА</td><td>Доли сегментов, LTV, время решения у полки — «собственная модель» без данных; цены конкурентов не проверены.</td><td><span class="badge bad">✗ цифры не используем</span> Сегменты — Г1, конкуренты — Г8</td></tr>
+    <tr><td>«Идеальная тарелка» (ВЦИОМ)</td><td>Сверили с PDF: n = 3 200, май 2026, ±2%; 61% — цена, 54% — ограничения, 52% / 32% / 58% / 64% — местные продукты [36].</td><td><span class="badge ok">✓</span> С оговоркой о спонсоре</td></tr>
+    <tr><td>Цены и производство УрФО</td><td>Сверили с таблицами Росстата в обзоре СИКЦ: сырьё +32,6%, СХО −1,3%, ПФО +5,6%, полка УрФО к РФ [9].</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>Справочник Milknews по ЧО</td><td>Открыт: товарное молоко 164,7 тыс. т, коровы 83,7 тыс., 36-е место, переработчики и объёмы [28].</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>ИНН, владелец Агропроминвеста; сыворотка 80–90%; фенолфталеин 2B; экспорт +13%</td><td>Подтверждено [15][21][22][8].</td><td><span class="badge ok">✓</span></td></tr>
+  </table></div>
+</section>
+
+</main>
+<footer>Кибермосква2077 · кейс «ЭкоНива» · Челябинская область · 2026 · рабочая версия</footer>
+</body>
+</html>
