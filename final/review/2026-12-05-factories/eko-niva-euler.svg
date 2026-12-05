@@ -1,0 +1,3106 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="684pt" viewBox="0 0 1152 684" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T10:23:49.871907</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 684
+L 1152 684
+L 1152 0
+L 0 0
+z
+" style="fill: #fcfcfa"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <!-- Что могут выпускать заводы «ЭкоНивы» -->
+    <g style="fill: #182b38" transform="translate(55.296 46.93536) scale(0.32 -0.32)">
+     <defs>
+      <path id="Manrope-ExtraLight-427" d="M 3066 0
+L 3066 2010
+L 3187 1811
+Q 3011 1654 2686 1569
+Q 2362 1485 2010 1485
+Q 1434 1485 1091 1713
+Q 749 1942 598 2347
+Q 448 2752 448 3283
+L 448 4608
+L 1331 4608
+L 1331 3546
+Q 1331 3338 1347 3120
+Q 1363 2902 1441 2716
+Q 1520 2531 1702 2417
+Q 1885 2304 2214 2304
+Q 2570 2304 2816 2427
+Q 3062 2550 3162 2688
+L 3066 2298
+L 3066 4608
+L 3942 4608
+L 3942 0
+L 3066 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-442" d="M 1293 0
+L 1293 2688
+L 160 2688
+L 160 3456
+L 3296 3456
+L 3296 2688
+L 2163 2688
+L 2163 0
+L 1293 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-43e" d="M 2003 -96
+Q 1482 -96 1088 137
+Q 694 371 475 782
+Q 256 1194 256 1728
+Q 256 2269 480 2680
+Q 704 3091 1097 3321
+Q 1491 3552 2003 3552
+Q 2525 3552 2920 3318
+Q 3315 3085 3536 2673
+Q 3757 2262 3757 1728
+Q 3757 1190 3534 779
+Q 3312 368 2917 136
+Q 2522 -96 2003 -96
+z
+M 2003 717
+Q 2422 717 2628 1000
+Q 2835 1283 2835 1728
+Q 2835 2189 2625 2464
+Q 2416 2739 2003 2739
+Q 1718 2739 1536 2611
+Q 1354 2483 1266 2256
+Q 1178 2029 1178 1728
+Q 1178 1264 1387 990
+Q 1597 717 2003 717
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-20" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-43c" d="M 442 0
+L 442 3456
+L 1146 3456
+L 2349 1216
+L 3552 3456
+L 4256 3456
+L 4256 0
+L 3424 0
+L 3424 1722
+L 2502 0
+L 2195 0
+L 1274 1722
+L 1274 0
+L 442 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-433" d="M 448 0
+L 448 3456
+L 2944 3456
+L 2944 2643
+L 1318 2643
+L 1318 0
+L 448 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-443" d="M 890 -1536
+L 1555 294
+L 1568 -243
+L 64 3456
+L 966 3456
+L 1978 838
+L 1773 838
+L 2778 3456
+L 3648 3456
+L 1696 -1536
+L 890 -1536
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-432" d="M 442 0
+L 442 3456
+L 2061 3456
+Q 2253 3456 2397 3435
+Q 2541 3414 2637 3386
+Q 2874 3315 3069 3110
+Q 3264 2906 3264 2515
+Q 3264 2285 3190 2142
+Q 3117 2000 2995 1907
+Q 2938 1866 2880 1837
+Q 2822 1808 2765 1792
+Q 2899 1773 3008 1722
+Q 3181 1645 3309 1480
+Q 3437 1315 3437 992
+Q 3437 646 3269 403
+Q 3101 160 2765 64
+Q 2650 32 2494 16
+Q 2339 0 2170 0
+L 442 0
+z
+M 1325 659
+L 2106 659
+Q 2173 659 2245 673
+Q 2317 688 2374 710
+Q 2467 749 2507 841
+Q 2547 934 2547 1030
+Q 2547 1165 2488 1241
+Q 2429 1318 2355 1350
+Q 2294 1379 2222 1384
+Q 2150 1389 2106 1389
+L 1325 1389
+L 1325 659
+z
+M 1325 2061
+L 1856 2061
+Q 1958 2061 2049 2072
+Q 2141 2083 2202 2112
+Q 2285 2150 2326 2235
+Q 2368 2320 2368 2426
+Q 2368 2538 2321 2629
+Q 2275 2720 2170 2752
+Q 2099 2778 1992 2781
+Q 1885 2784 1856 2784
+L 1325 2784
+L 1325 2061
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-44b" d="M 442 0
+L 442 3456
+L 1312 3456
+L 1312 2355
+L 1626 2355
+Q 1770 2355 1962 2348
+Q 2154 2342 2278 2317
+Q 2582 2250 2790 2102
+Q 2998 1955 3105 1723
+Q 3213 1491 3213 1171
+Q 3213 710 2974 430
+Q 2736 150 2285 45
+Q 2160 16 1965 8
+Q 1770 0 1626 0
+L 442 0
+z
+M 1312 672
+L 1722 672
+Q 1779 672 1849 678
+Q 1920 685 1990 704
+Q 2125 742 2227 873
+Q 2330 1005 2330 1171
+Q 2330 1354 2224 1483
+Q 2118 1613 1978 1651
+Q 1910 1670 1843 1676
+Q 1776 1683 1722 1683
+L 1312 1683
+L 1312 672
+z
+M 3558 0
+L 3558 3456
+L 4429 3456
+L 4429 0
+L 3558 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-43f" d="M 442 0
+L 442 3456
+L 3526 3456
+L 3526 0
+L 2656 0
+L 2656 2643
+L 1312 2643
+L 1312 0
+L 442 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-441" d="M 1971 -96
+Q 1434 -96 1050 144
+Q 666 384 461 797
+Q 256 1210 256 1728
+Q 256 2253 469 2665
+Q 682 3078 1069 3315
+Q 1456 3552 1984 3552
+Q 2595 3552 3009 3243
+Q 3424 2934 3539 2400
+L 2669 2170
+Q 2592 2438 2401 2588
+Q 2211 2739 1971 2739
+Q 1696 2739 1520 2606
+Q 1344 2474 1261 2245
+Q 1178 2016 1178 1728
+Q 1178 1277 1378 997
+Q 1578 717 1971 717
+Q 2266 717 2419 851
+Q 2573 986 2650 1235
+L 3539 1050
+Q 3392 499 2982 201
+Q 2573 -96 1971 -96
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-43a" d="M 442 0
+L 448 3456
+L 1331 3456
+L 1331 1792
+L 2502 3456
+L 3578 3456
+L 2330 1728
+L 3661 0
+L 2528 0
+L 1331 1664
+L 1331 0
+L 442 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-430" d="M 1408 -96
+Q 1037 -96 779 46
+Q 522 189 389 427
+Q 256 666 256 954
+Q 256 1194 329 1392
+Q 403 1590 568 1742
+Q 733 1894 1011 1997
+Q 1203 2067 1468 2121
+Q 1734 2176 2070 2225
+Q 2406 2275 2810 2336
+L 2496 2163
+Q 2496 2470 2349 2614
+Q 2202 2758 1856 2758
+Q 1664 2758 1456 2665
+Q 1248 2573 1165 2336
+L 378 2586
+Q 509 3014 870 3283
+Q 1232 3552 1856 3552
+Q 2314 3552 2669 3411
+Q 3024 3270 3206 2925
+Q 3309 2733 3328 2541
+Q 3347 2349 3347 2112
+L 3347 0
+L 2586 0
+L 2586 710
+L 2694 563
+Q 2442 214 2149 59
+Q 1856 -96 1408 -96
+z
+M 1594 589
+Q 1834 589 1998 673
+Q 2163 758 2260 867
+Q 2358 976 2394 1050
+Q 2461 1190 2472 1377
+Q 2483 1565 2483 1690
+L 2739 1626
+Q 2352 1562 2112 1518
+Q 1872 1475 1725 1440
+Q 1578 1405 1466 1363
+Q 1338 1312 1259 1253
+Q 1181 1194 1144 1123
+Q 1107 1053 1107 966
+Q 1107 848 1166 763
+Q 1226 678 1334 633
+Q 1443 589 1594 589
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-44c" d="M 442 0
+L 442 3456
+L 1312 3456
+L 1312 2355
+L 1869 2355
+Q 2013 2355 2205 2348
+Q 2397 2342 2522 2317
+Q 2826 2250 3034 2102
+Q 3242 1955 3349 1723
+Q 3456 1491 3456 1171
+Q 3456 710 3217 430
+Q 2979 150 2528 45
+Q 2403 16 2208 8
+Q 2013 0 1869 0
+L 442 0
+z
+M 1312 672
+L 1965 672
+Q 2022 672 2092 678
+Q 2163 685 2234 704
+Q 2368 742 2470 873
+Q 2573 1005 2573 1171
+Q 2573 1354 2467 1483
+Q 2362 1613 2221 1651
+Q 2154 1670 2086 1676
+Q 2019 1683 1965 1683
+L 1312 1683
+L 1312 672
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-437" d="M 1670 -96
+Q 1187 -96 776 104
+Q 365 304 128 653
+L 813 1114
+Q 995 928 1204 822
+Q 1414 717 1664 717
+Q 1923 717 2068 829
+Q 2214 941 2214 1126
+Q 2214 1306 2097 1370
+Q 1981 1434 1803 1437
+Q 1626 1440 1446 1440
+L 1242 1440
+L 1242 2118
+L 1446 2118
+Q 1715 2118 1904 2164
+Q 2093 2211 2093 2426
+Q 2093 2605 1961 2675
+Q 1830 2746 1658 2746
+Q 1427 2746 1193 2646
+Q 960 2547 768 2413
+L 288 3008
+Q 582 3254 942 3403
+Q 1302 3552 1696 3552
+Q 2029 3552 2325 3437
+Q 2621 3322 2805 3090
+Q 2989 2858 2989 2509
+Q 2989 2285 2899 2070
+Q 2810 1856 2592 1645
+L 2586 1920
+Q 2746 1837 2862 1707
+Q 2979 1578 3041 1408
+Q 3104 1238 3104 1037
+Q 3104 666 2905 413
+Q 2707 160 2380 32
+Q 2054 -96 1670 -96
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-434" d="M 192 -768
+L 192 672
+Q 467 672 584 864
+Q 701 1056 768 1549
+Q 806 1834 833 2147
+Q 861 2461 880 2790
+Q 899 3120 915 3456
+L 3584 3456
+L 3584 672
+L 3936 672
+L 3936 -768
+L 3117 -768
+L 3117 0
+L 1011 0
+L 1011 -768
+L 192 -768
+z
+M 1306 672
+L 2714 672
+L 2714 2784
+L 1670 2784
+Q 1661 2608 1649 2432
+Q 1638 2256 1624 2083
+Q 1610 1910 1597 1748
+Q 1584 1587 1568 1440
+Q 1539 1158 1488 982
+Q 1437 806 1306 672
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-ab" d="M 3021 301
+L 1888 1728
+L 3021 3155
+L 3475 2797
+L 2624 1728
+L 3475 659
+L 3021 301
+z
+M 1645 301
+L 512 1728
+L 1645 3155
+L 2099 2797
+L 1248 1728
+L 2099 659
+L 1645 301
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-42d" d="M 2272 -96
+Q 1754 -96 1346 62
+Q 938 221 654 544
+Q 371 867 224 1357
+L 1075 1568
+Q 1197 1200 1494 960
+Q 1792 720 2214 723
+Q 2512 730 2782 842
+Q 3053 954 3219 1184
+Q 3341 1338 3406 1522
+Q 3472 1706 3501 1901
+L 1888 1901
+L 1888 2714
+L 3507 2714
+Q 3450 3066 3283 3331
+Q 3117 3597 2848 3744
+Q 2579 3891 2214 3885
+Q 1782 3882 1480 3642
+Q 1178 3402 1062 3002
+L 192 3123
+Q 365 3878 905 4291
+Q 1446 4704 2272 4704
+Q 2941 4704 3429 4401
+Q 3917 4099 4182 3558
+Q 4448 3018 4448 2304
+Q 4448 1632 4187 1088
+Q 3926 544 3438 224
+Q 2950 -96 2272 -96
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-41d" d="M 448 0
+L 448 4608
+L 1318 4608
+L 1318 2714
+L 3379 2714
+L 3379 4608
+L 4250 4608
+L 4250 0
+L 3379 0
+L 3379 1901
+L 1318 1901
+L 1318 0
+L 448 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-438" d="M 3526 3456
+L 3526 0
+L 2694 0
+L 2694 2112
+L 1133 0
+L 442 0
+L 442 3456
+L 1274 3456
+L 1274 1414
+L 2842 3456
+L 3526 3456
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-bb" d="M 838 301
+L 384 659
+L 1235 1728
+L 384 2797
+L 838 3155
+L 1971 1728
+L 838 301
+z
+M 2214 301
+L 1760 659
+L 2611 1728
+L 1760 2797
+L 2214 3155
+L 3347 1728
+L 2214 301
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-427"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(68.600006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(122.600006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(185.300018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(205.300018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(278.800034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-433" transform="translate(341.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(390.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(447.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(501.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(521.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(577.700058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(653.90007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(716.000076 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(773.000076 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(831.300079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(886.500092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(944.800095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(998.800095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1056.800095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-437" transform="translate(1076.800095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1129.300095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1187.600098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1244.30011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1307.000122 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(1371.500137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1447.70015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-ab" transform="translate(1467.70015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-42d" transform="translate(1528.000153 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1600.500168 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1655.70018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-41d" transform="translate(1718.400192 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1791.800201 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1853.900208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(1910.60022 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-bb" transform="translate(1986.800232 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- Ассортимент площадок и кандидаты для выпуска RE:PRO по сводке команды на 5 декабря 2026 г. -->
+    <g style="fill: #4e6472" transform="translate(55.296 80.8938) scale(0.14 -0.14)">
+     <defs>
+      <path id="Manrope-ExtraLight-410" d="M 128 0
+L 1693 4608
+L 2403 4608
+L 3968 0
+L 3424 0
+L 1952 4310
+L 2131 4310
+L 669 0
+L 128 0
+z
+M 854 1098
+L 854 1587
+L 3242 1587
+L 3242 1098
+L 854 1098
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-440" d="M 2016 -96
+Q 1536 -96 1205 145
+Q 874 387 704 801
+Q 534 1216 534 1731
+Q 534 2253 704 2665
+Q 874 3078 1208 3315
+Q 1542 3552 2029 3552
+Q 2506 3552 2848 3312
+Q 3190 3072 3374 2661
+Q 3558 2250 3558 1731
+Q 3558 1213 3374 800
+Q 3190 387 2846 145
+Q 2502 -96 2016 -96
+z
+M 445 -1536
+L 445 3456
+L 912 3456
+L 912 883
+L 966 883
+L 966 -1536
+L 445 -1536
+z
+M 1958 384
+Q 2310 384 2542 561
+Q 2774 739 2889 1044
+Q 3005 1350 3005 1731
+Q 3005 2109 2891 2413
+Q 2778 2717 2542 2894
+Q 2307 3072 1946 3072
+Q 1597 3072 1366 2902
+Q 1136 2733 1024 2429
+Q 912 2125 912 1731
+Q 912 1341 1024 1037
+Q 1136 733 1368 558
+Q 1600 384 1958 384
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-435" d="M 1926 -96
+Q 1421 -96 1046 128
+Q 672 352 464 758
+Q 256 1165 256 1709
+Q 256 2275 461 2689
+Q 666 3104 1035 3328
+Q 1405 3552 1907 3552
+Q 2422 3552 2785 3315
+Q 3149 3078 3334 2636
+Q 3520 2195 3498 1581
+L 2970 1581
+L 2970 1766
+Q 2960 2422 2696 2752
+Q 2432 3082 1923 3082
+Q 1379 3082 1094 2730
+Q 810 2378 810 1728
+Q 810 1094 1094 747
+Q 1379 400 1907 400
+Q 2262 400 2526 565
+Q 2790 730 2944 1037
+L 3437 858
+Q 3232 403 2832 153
+Q 2432 -96 1926 -96
+z
+M 630 1581
+L 630 2010
+L 3226 2010
+L 3226 1581
+L 630 1581
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-43d" d="M 445 0
+L 445 3456
+L 966 3456
+L 966 1978
+L 2848 1978
+L 2848 3456
+L 3370 3456
+L 3370 0
+L 2848 0
+L 2848 1482
+L 966 1482
+L 966 0
+L 445 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-43b" d="M 128 0
+L 128 451
+Q 320 416 421 467
+Q 522 518 570 644
+Q 618 771 650 963
+Q 704 1270 745 1646
+Q 787 2022 819 2473
+Q 851 2925 883 3456
+L 3267 3456
+L 3267 0
+L 2749 0
+L 2749 2960
+L 1363 2960
+Q 1341 2643 1313 2320
+Q 1286 1997 1256 1696
+Q 1226 1395 1190 1139
+Q 1155 883 1117 701
+Q 1059 400 958 221
+Q 858 42 662 -12
+Q 467 -67 128 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-449" d="M 4352 -618
+L 4352 0
+L 445 0
+L 445 3456
+L 950 3456
+L 950 477
+L 2192 477
+L 2192 3456
+L 2698 3456
+L 2698 477
+L 3936 477
+L 3936 3456
+L 4438 3456
+L 4438 477
+L 4870 477
+L 4870 -618
+L 4352 -618
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-44f" d="M 2598 0
+L 2598 1277
+L 1821 1277
+Q 1686 1277 1532 1288
+Q 1379 1299 1248 1322
+Q 877 1392 621 1646
+Q 365 1901 365 2355
+Q 365 2794 603 3061
+Q 842 3328 1190 3408
+Q 1344 3443 1505 3449
+Q 1667 3456 1786 3456
+L 3120 3456
+L 3123 0
+L 2598 0
+z
+M 256 0
+L 1197 1430
+L 1766 1430
+L 822 0
+L 256 0
+z
+M 1789 1712
+L 2598 1712
+L 2598 3018
+L 1789 3018
+Q 1712 3018 1584 3011
+Q 1456 3005 1341 2973
+Q 1238 2941 1136 2864
+Q 1034 2787 968 2660
+Q 902 2534 902 2362
+Q 902 2112 1040 1958
+Q 1178 1805 1379 1754
+Q 1491 1725 1600 1718
+Q 1709 1712 1789 1712
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-52" d="M 448 0
+L 448 4608
+L 2250 4608
+Q 2317 4608 2405 4603
+Q 2493 4598 2579 4582
+Q 2947 4525 3200 4328
+Q 3453 4131 3582 3830
+Q 3712 3530 3712 3168
+Q 3712 2637 3435 2249
+Q 3158 1862 2634 1763
+L 2442 1725
+L 966 1725
+L 966 0
+L 448 0
+z
+M 3213 0
+L 2304 1875
+L 2813 2048
+L 3811 0
+L 3213 0
+z
+M 966 2221
+L 2234 2221
+Q 2291 2221 2368 2227
+Q 2445 2234 2518 2250
+Q 2749 2301 2893 2441
+Q 3037 2582 3107 2772
+Q 3178 2963 3178 3168
+Q 3178 3370 3107 3562
+Q 3037 3754 2893 3894
+Q 2749 4035 2518 4083
+Q 2445 4102 2368 4107
+Q 2291 4112 2234 4112
+L 966 4112
+L 966 2221
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-45" d="M 448 0
+L 448 4608
+L 3344 4608
+L 3344 4112
+L 966 4112
+L 966 2592
+L 2960 2592
+L 2960 2096
+L 966 2096
+L 966 496
+L 3344 496
+L 3344 0
+L 448 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-3a" d="M 704 512
+L 704 1098
+L 1290 1098
+L 1290 512
+L 704 512
+z
+M 704 2368
+L 704 2954
+L 1290 2954
+L 1290 2368
+L 704 2368
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-50" d="M 448 0
+L 448 4608
+L 2250 4608
+Q 2317 4608 2405 4603
+Q 2493 4598 2579 4582
+Q 2947 4525 3200 4328
+Q 3453 4131 3582 3830
+Q 3712 3530 3712 3168
+Q 3712 2803 3581 2504
+Q 3450 2205 3197 2006
+Q 2944 1808 2579 1750
+Q 2493 1738 2403 1731
+Q 2314 1725 2250 1725
+L 966 1725
+L 966 0
+L 448 0
+z
+M 966 2221
+L 2234 2221
+Q 2291 2221 2368 2227
+Q 2445 2234 2518 2250
+Q 2749 2301 2893 2441
+Q 3037 2582 3107 2772
+Q 3178 2963 3178 3168
+Q 3178 3370 3107 3562
+Q 3037 3754 2893 3894
+Q 2749 4035 2518 4083
+Q 2445 4102 2368 4107
+Q 2291 4112 2234 4112
+L 966 4112
+L 966 2221
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-4f" d="M 2330 -96
+Q 1638 -96 1161 208
+Q 685 512 438 1053
+Q 192 1594 192 2304
+Q 192 3014 438 3555
+Q 685 4096 1161 4400
+Q 1638 4704 2330 4704
+Q 3018 4704 3494 4400
+Q 3971 4096 4217 3555
+Q 4464 3014 4464 2304
+Q 4464 1594 4217 1053
+Q 3971 512 3494 208
+Q 3018 -96 2330 -96
+z
+M 2330 403
+Q 2858 400 3210 640
+Q 3562 880 3738 1310
+Q 3914 1741 3914 2304
+Q 3914 2867 3738 3294
+Q 3562 3722 3210 3962
+Q 2858 4202 2330 4205
+Q 1802 4208 1451 3968
+Q 1101 3728 925 3297
+Q 749 2867 746 2304
+Q 739 1741 916 1313
+Q 1094 886 1448 646
+Q 1802 406 2330 403
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-35" d="M 1811 -96
+Q 1453 -96 1147 51
+Q 842 198 627 456
+Q 413 714 320 1050
+L 819 1184
+Q 880 947 1032 774
+Q 1184 602 1392 507
+Q 1600 413 1824 413
+Q 2118 413 2353 553
+Q 2589 694 2726 931
+Q 2864 1168 2864 1450
+Q 2864 1741 2720 1976
+Q 2576 2211 2339 2348
+Q 2102 2486 1824 2486
+Q 1510 2486 1283 2352
+Q 1056 2218 925 2019
+L 458 2205
+L 598 4608
+L 3066 4608
+L 3066 4112
+L 838 4112
+L 1082 4339
+L 960 2352
+L 838 2515
+Q 1034 2730 1307 2850
+Q 1581 2970 1878 2970
+Q 2304 2970 2645 2768
+Q 2986 2566 3186 2222
+Q 3386 1878 3386 1450
+Q 3386 1024 3170 673
+Q 2954 323 2595 113
+Q 2237 -96 1811 -96
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-431" d="M 1843 -99
+Q 1357 -96 1011 112
+Q 666 320 474 729
+Q 282 1139 262 1744
+Q 253 2016 273 2341
+Q 294 2666 344 2962
+Q 394 3258 464 3446
+Q 550 3680 707 3883
+Q 864 4086 1066 4218
+Q 1264 4352 1515 4429
+Q 1766 4506 2040 4549
+Q 2314 4592 2586 4624
+Q 2858 4656 3098 4704
+L 3152 4234
+Q 2976 4198 2736 4169
+Q 2496 4141 2237 4104
+Q 1978 4067 1739 4001
+Q 1501 3936 1331 3830
+Q 1078 3674 942 3366
+Q 806 3059 774 2669
+Q 973 2976 1296 3128
+Q 1619 3280 1990 3280
+Q 2454 3280 2792 3064
+Q 3130 2848 3310 2469
+Q 3491 2090 3491 1600
+Q 3491 1088 3289 704
+Q 3088 320 2717 109
+Q 2346 -102 1843 -99
+z
+M 1878 397
+Q 2400 397 2672 723
+Q 2944 1050 2944 1587
+Q 2944 2144 2662 2462
+Q 2381 2781 1872 2781
+Q 1363 2781 1089 2462
+Q 816 2144 816 1587
+Q 816 1034 1089 715
+Q 1363 397 1878 397
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-32" d="M 320 3
+L 323 474
+L 2387 2336
+Q 2650 2570 2738 2784
+Q 2826 2998 2826 3226
+Q 2826 3501 2698 3723
+Q 2570 3946 2352 4075
+Q 2134 4205 1859 4205
+Q 1574 4205 1352 4070
+Q 1130 3936 1002 3713
+Q 874 3491 877 3229
+L 346 3229
+Q 346 3654 546 3988
+Q 746 4323 1088 4513
+Q 1430 4704 1866 4704
+Q 2291 4704 2627 4507
+Q 2963 4310 3160 3974
+Q 3357 3638 3357 3219
+Q 3357 2925 3283 2705
+Q 3210 2486 3059 2299
+Q 2909 2112 2678 1907
+L 906 310
+L 829 502
+L 3357 502
+L 3357 3
+L 320 3
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-30" d="M 1978 -96
+Q 1539 -96 1193 104
+Q 848 304 648 649
+Q 448 995 448 1434
+L 448 3174
+Q 448 3613 648 3958
+Q 848 4304 1193 4504
+Q 1539 4704 1978 4704
+Q 2416 4704 2761 4504
+Q 3107 4304 3307 3958
+Q 3507 3613 3507 3174
+L 3507 1434
+Q 3507 995 3307 649
+Q 3107 304 2761 104
+Q 2416 -96 1978 -96
+z
+M 1978 406
+Q 2256 406 2483 540
+Q 2710 675 2844 902
+Q 2979 1130 2979 1408
+L 2979 3203
+Q 2979 3482 2844 3709
+Q 2710 3936 2483 4070
+Q 2256 4205 1978 4205
+Q 1699 4205 1472 4070
+Q 1245 3936 1110 3709
+Q 976 3482 976 3203
+L 976 1408
+Q 976 1130 1110 902
+Q 1245 675 1472 540
+Q 1699 406 1978 406
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-36" d="M 2013 -96
+Q 1578 -96 1222 115
+Q 867 326 657 688
+Q 448 1050 448 1507
+L 448 3072
+Q 448 3546 656 3914
+Q 864 4282 1227 4491
+Q 1590 4701 2058 4701
+Q 2442 4701 2774 4536
+Q 3107 4371 3328 4074
+L 2934 3734
+Q 2790 3949 2558 4077
+Q 2326 4205 2058 4205
+Q 1741 4205 1497 4054
+Q 1254 3904 1115 3657
+Q 976 3411 976 3126
+L 976 2160
+L 854 2298
+Q 1056 2602 1374 2784
+Q 1693 2966 2070 2966
+Q 2496 2966 2838 2764
+Q 3181 2563 3379 2217
+Q 3578 1872 3578 1446
+Q 3578 1018 3365 669
+Q 3152 320 2797 112
+Q 2442 -96 2013 -96
+z
+M 2013 406
+Q 2301 406 2537 545
+Q 2774 685 2913 921
+Q 3053 1158 3053 1446
+Q 3053 1734 2913 1971
+Q 2774 2208 2539 2347
+Q 2304 2486 2016 2486
+Q 1728 2486 1491 2347
+Q 1254 2208 1115 1971
+Q 976 1734 976 1446
+Q 976 1162 1115 925
+Q 1254 688 1489 547
+Q 1725 406 2013 406
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-2e" d="M 544 0
+L 544 586
+L 1130 586
+L 1130 0
+L 544 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-410"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(64.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(119.750015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(175.500015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(235.100021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(294.700027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(345.800034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(403.350037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(473.050049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(531.800049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(591.450058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(642.550064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(662.550064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(720.100067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(778.15007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-449" transform="translate(837.750076 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(914.850082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(970.750092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1031.150101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1090.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1141.05011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1161.05011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1218.600113 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1238.600113 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1288.900116 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1344.800125 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1404.450134 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1464.850143 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1522.400146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1582.800156 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1638.700165 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(1689.800171 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1757.95018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1777.95018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(1838.350189 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(1896.400192 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1952.200195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1972.200195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(2026.150208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(2094.300217 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(2151.85022 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(2205.10022 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(2260.85022 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(2311.150223 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2367.050232 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-52" transform="translate(2387.050232 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-45" transform="translate(2450.600235 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-3a" transform="translate(2507.850235 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-50" transform="translate(2538.500229 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-52" transform="translate(2599.500244 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-4f" transform="translate(2663.050247 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2735.800262 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(2755.800262 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(2813.350266 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2872.950272 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(2892.950272 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(2948.700272 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(3002.650284 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(3062.25029 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(3122.650299 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(3172.950302 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(3231.700302 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(3251.700302 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(3302.000305 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(3361.600311 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(3431.300323 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(3487.200333 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(3546.850342 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(3607.250351 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(3675.40036 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(3695.40036 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(3755.050369 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(3810.950378 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-35" transform="translate(3830.950378 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(3888.850388 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(3908.850388 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(3969.250397 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(4028.000397 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(4078.3004 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-431" transform="translate(4134.200409 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(4192.750412 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(4252.350418 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(4308.150421 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-32" transform="translate(4328.150421 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-30" transform="translate(4385.600433 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-32" transform="translate(4447.400436 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-36" transform="translate(4504.850449 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(4566.950455 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-433" transform="translate(4586.950455 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(4633.700455 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_2">
+    <path d="M 274.025801 437.021642
+C 312.405488 437.021642 349.218409 421.773231 376.356946 394.634694
+C 403.495483 367.496158 418.743894 330.683236 418.743894 292.30355
+C 418.743894 253.923863 403.495483 217.110942 376.356946 189.972405
+C 349.218409 162.833868 312.405488 147.585457 274.025801 147.585457
+C 235.646115 147.585457 198.833193 162.833868 171.694657 189.972405
+C 144.55612 217.110942 129.307709 253.923863 129.307709 292.30355
+C 129.307709 330.683236 144.55612 367.496158 171.694657 394.634694
+C 198.833193 421.773231 235.646115 437.021642 274.025801 437.021642
+z
+" clip-path="url(#p645fb80ef6)" style="fill: #27689b; opacity: 0.1"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 448.278199 437.021642
+C 486.657885 437.021642 523.470807 421.773231 550.609343 394.634694
+C 577.74788 367.496158 592.996291 330.683236 592.996291 292.30355
+C 592.996291 253.923863 577.74788 217.110942 550.609343 189.972405
+C 523.470807 162.833868 486.657885 147.585457 448.278199 147.585457
+C 409.898512 147.585457 373.085591 162.833868 345.947054 189.972405
+C 318.808517 217.110942 303.560106 253.923863 303.560106 292.30355
+C 303.560106 330.683236 318.808517 367.496158 345.947054 394.634694
+C 373.085591 421.773231 409.898512 437.021642 448.278199 437.021642
+z
+" clip-path="url(#p645fb80ef6)" style="fill: #0b7866; opacity: 0.1"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 361.152 537.438278
+C 395.615392 537.438278 428.671893 523.745827 453.041191 499.376529
+C 477.41049 475.007231 491.10294 441.95073 491.10294 407.487338
+C 491.10294 373.023946 477.41049 339.967445 453.041191 315.598147
+C 428.671893 291.228848 395.615392 277.536397 361.152 277.536397
+C 326.688608 277.536397 293.632107 291.228848 269.262809 315.598147
+C 244.89351 339.967445 231.20106 373.023946 231.20106 407.487338
+C 231.20106 441.95073 244.89351 475.007231 269.262809 499.376529
+C 293.632107 523.745827 326.688608 537.438278 361.152 537.438278
+z
+" clip-path="url(#p645fb80ef6)" style="fill: #b17120; opacity: 0.1"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 361.152 226.737393
+C 377.130482 226.737393 392.456678 220.389075 403.75517 209.090582
+C 415.053663 197.79209 421.401981 182.465894 421.401981 166.487412
+C 421.401981 150.50893 415.053663 135.182734 403.75517 123.884241
+C 392.456678 112.585749 377.130482 106.23743 361.152 106.23743
+C 345.173518 106.23743 329.847322 112.585749 318.54883 123.884241
+C 307.250337 135.182734 300.902019 150.50893 300.902019 166.487412
+C 300.902019 182.465894 307.250337 197.79209 318.54883 209.090582
+C 329.847322 220.389075 345.173518 226.737393 361.152 226.737393
+z
+" clip-path="url(#p645fb80ef6)" style="fill: #7951a6; opacity: 0.1"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 274.025801 437.021642
+C 312.405488 437.021642 349.218409 421.773231 376.356946 394.634694
+C 403.495483 367.496158 418.743894 330.683236 418.743894 292.30355
+C 418.743894 253.923863 403.495483 217.110942 376.356946 189.972405
+C 349.218409 162.833868 312.405488 147.585457 274.025801 147.585457
+C 235.646115 147.585457 198.833193 162.833868 171.694657 189.972405
+C 144.55612 217.110942 129.307709 253.923863 129.307709 292.30355
+C 129.307709 330.683236 144.55612 367.496158 171.694657 394.634694
+C 198.833193 421.773231 235.646115 437.021642 274.025801 437.021642
+L 274.025801 437.021642
+z
+" clip-path="url(#p645fb80ef6)" style="fill: none; stroke: #27689b; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 448.278199 437.021642
+C 486.657885 437.021642 523.470807 421.773231 550.609343 394.634694
+C 577.74788 367.496158 592.996291 330.683236 592.996291 292.30355
+C 592.996291 253.923863 577.74788 217.110942 550.609343 189.972405
+C 523.470807 162.833868 486.657885 147.585457 448.278199 147.585457
+C 409.898512 147.585457 373.085591 162.833868 345.947054 189.972405
+C 318.808517 217.110942 303.560106 253.923863 303.560106 292.30355
+C 303.560106 330.683236 318.808517 367.496158 345.947054 394.634694
+C 373.085591 421.773231 409.898512 437.021642 448.278199 437.021642
+L 448.278199 437.021642
+z
+" clip-path="url(#p645fb80ef6)" style="fill: none; stroke: #0b7866; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 361.152 537.438278
+C 395.615392 537.438278 428.671893 523.745827 453.041191 499.376529
+C 477.41049 475.007231 491.10294 441.95073 491.10294 407.487338
+C 491.10294 373.023946 477.41049 339.967445 453.041191 315.598147
+C 428.671893 291.228848 395.615392 277.536397 361.152 277.536397
+C 326.688608 277.536397 293.632107 291.228848 269.262809 315.598147
+C 244.89351 339.967445 231.20106 373.023946 231.20106 407.487338
+C 231.20106 441.95073 244.89351 475.007231 269.262809 499.376529
+C 293.632107 523.745827 326.688608 537.438278 361.152 537.438278
+L 361.152 537.438278
+z
+" clip-path="url(#p645fb80ef6)" style="fill: none; stroke: #b17120; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 361.152 226.737393
+C 377.130482 226.737393 392.456678 220.389075 403.75517 209.090582
+C 415.053663 197.79209 421.401981 182.465894 421.401981 166.487412
+C 421.401981 150.50893 415.053663 135.182734 403.75517 123.884241
+C 392.456678 112.585749 377.130482 106.23743 361.152 106.23743
+C 345.173518 106.23743 329.847322 112.585749 318.54883 123.884241
+C 307.250337 135.182734 300.902019 150.50893 300.902019 166.487412
+C 300.902019 182.465894 307.250337 197.79209 318.54883 209.090582
+C 329.847322 220.389075 345.173518 226.737393 361.152 226.737393
+L 361.152 226.737393
+z
+" clip-path="url(#p645fb80ef6)" style="fill: none; stroke: #7951a6; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <!-- Анна -->
+    <g style="fill: #27689b" transform="translate(194.702192 253.734151) scale(0.16 -0.16)">
+     <use xlink:href="#Manrope-ExtraLight-410"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(68.300003 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(131.600006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(194.900009 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- Медынь -->
+    <g style="fill: #0b7866" transform="translate(473.461686 253.734151) scale(0.16 -0.16)">
+     <defs>
+      <path id="Manrope-ExtraLight-41c" d="M 448 0
+L 448 4608
+L 1229 4608
+L 2752 1549
+L 4275 4608
+L 5056 4608
+L 5056 0
+L 4243 0
+L 4243 2752
+L 2906 0
+L 2598 0
+L 1261 2752
+L 1261 0
+L 448 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-41c"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(86.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(146.800018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(211.300034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(287.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(350.800049 0)"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- Щучье -->
+    <g style="fill: #b17120" transform="translate(334.55325 442.753701) scale(0.16 -0.16)">
+     <defs>
+      <path id="Manrope-ExtraLight-429" d="M 5344 -768
+L 5344 0
+L 4896 0
+L 4896 768
+L 6214 768
+L 6214 -768
+L 5344 -768
+z
+M 448 0
+L 448 4608
+L 1318 4608
+L 1318 813
+L 2637 813
+L 2637 4608
+L 3507 4608
+L 3507 813
+L 4826 813
+L 4826 4608
+L 5696 4608
+L 5696 0
+L 448 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-447" d="M 2426 0
+L 2426 1120
+Q 2243 1030 2024 982
+Q 1805 934 1568 934
+Q 1030 934 715 1177
+Q 400 1421 307 1882
+Q 282 2013 270 2153
+Q 259 2294 257 2411
+Q 256 2528 256 2592
+L 256 3456
+L 1139 3456
+L 1139 2592
+Q 1139 2531 1145 2395
+Q 1152 2259 1184 2125
+Q 1242 1901 1381 1801
+Q 1520 1702 1779 1702
+Q 2000 1702 2158 1761
+Q 2317 1821 2426 1907
+L 2426 3456
+L 3302 3456
+L 3302 0
+L 2426 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-429"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(98.100021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-447" transform="translate(155.100021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(213.700027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(271.700027 0)"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- Маслянино -->
+    <g style="fill: #7951a6" transform="translate(315.16075 138.550363) scale(0.16 -0.16)">
+     <use xlink:href="#Manrope-ExtraLight-41c"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(86.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(144.300018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(202.600021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(264.100037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(323.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(386.800049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(448.900055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(512.200058 0)"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- УВТ-линия -->
+    <g style="fill: #7951a6" transform="translate(332.073328 155.033446) scale(0.11 -0.11)">
+     <defs>
+      <path id="Manrope-ExtraLight-423" d="M 1085 0
+L 1680 1219
+L 80 4608
+L 893 4608
+L 2054 1981
+L 3251 4608
+L 4019 4608
+L 1856 0
+L 1085 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-412" d="M 448 0
+L 448 4608
+L 2269 4608
+Q 2720 4608 3019 4425
+Q 3318 4243 3465 3955
+Q 3613 3667 3613 3357
+Q 3613 2973 3429 2705
+Q 3245 2438 2931 2342
+L 2928 2499
+Q 3366 2397 3598 2081
+Q 3830 1766 3830 1357
+Q 3830 950 3670 644
+Q 3510 339 3201 169
+Q 2893 0 2448 0
+L 448 0
+z
+M 1178 682
+L 2349 682
+Q 2563 682 2732 766
+Q 2902 851 3000 1006
+Q 3098 1162 3098 1376
+Q 3098 1571 3011 1729
+Q 2925 1888 2763 1981
+Q 2602 2074 2381 2074
+L 1178 2074
+L 1178 682
+z
+M 1178 2749
+L 2259 2749
+Q 2432 2749 2573 2817
+Q 2714 2886 2797 3019
+Q 2880 3152 2880 3347
+Q 2880 3600 2712 3766
+Q 2544 3933 2259 3933
+L 1178 3933
+L 1178 2749
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-422" d="M 1578 0
+L 1578 3933
+L 64 3933
+L 64 4608
+L 3808 4608
+L 3808 3933
+L 2298 3933
+L 2298 0
+L 1578 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-2d" d="M 384 1734
+L 384 2304
+L 2304 2304
+L 2304 1734
+L 384 1734
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-423"/>
+     <use xlink:href="#Manrope-ExtraLight-412" transform="translate(63.450012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-422" transform="translate(126.250015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2d" transform="translate(186.750031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(228.750031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(288.800034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(348.950043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(410.700058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(470.850067 0)"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- Молоко -->
+    <g style="fill: #182b38" transform="translate(333.795125 205.984264) scale(0.14 -0.14)">
+     <use xlink:href="#Manrope-ExtraLight-41c"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(86.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(148.700027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(210.200043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(272.900055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(328.100067 0)"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- Кисломолочная -->
+    <g style="fill: #182b38" transform="translate(313.670437 243.799093) scale(0.12 -0.12)">
+     <defs>
+      <path id="Manrope-ExtraLight-41a" d="M 448 0
+L 448 4608
+L 1168 4608
+L 1168 2464
+L 3053 4608
+L 3942 4608
+L 1933 2355
+L 4086 0
+L 3168 0
+L 1168 2176
+L 1168 0
+L 448 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-41a"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(63.850006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(124.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(181.200027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(241.250031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(302.65004 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(374.550049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(435.950058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(496.000061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-447" transform="translate(557.40007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(614.450073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(676.200089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(733.500092 0)"/>
+    </g>
+    <!-- продукция¹ -->
+    <g style="fill: #182b38" transform="translate(326.911687 258.145093) scale(0.12 -0.12)">
+     <defs>
+      <path id="Manrope-ExtraLight-446" d="M 3354 -704
+L 3354 0
+L 445 0
+L 445 3456
+L 1165 3456
+L 1165 678
+L 2682 678
+L 2682 3456
+L 3402 3456
+L 3402 643
+L 4074 643
+L 4074 -704
+L 3354 -704
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-b9" d="M 925 1728
+L 925 4090
+L 384 3760
+L 384 4285
+L 925 4608
+L 1408 4608
+L 1408 1728
+L 925 1728
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-43f"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(60.150009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(121.350021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(182.750031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(245.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(300.900055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-446" transform="translate(354.000061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(418.65007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(478.800079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-b9" transform="translate(536.650085 0)"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <!-- Сливки, кефир, -->
+    <g style="fill: #182b38" transform="translate(469.322358 292.223165) scale(0.12 -0.12)">
+     <defs>
+      <path id="Manrope-ExtraLight-421" d="M 2330 -96
+Q 1638 -96 1161 208
+Q 685 512 438 1053
+Q 192 1594 192 2304
+Q 192 3014 438 3555
+Q 685 4096 1161 4400
+Q 1638 4704 2330 4704
+Q 3130 4704 3642 4294
+Q 4154 3885 4346 3197
+L 3818 3056
+Q 3674 3587 3302 3896
+Q 2931 4205 2330 4205
+Q 1802 4205 1451 3965
+Q 1101 3725 923 3296
+Q 746 2867 742 2304
+Q 739 1741 915 1312
+Q 1091 883 1446 643
+Q 1802 403 2330 403
+Q 2931 403 3302 713
+Q 3674 1024 3818 1552
+L 4346 1411
+Q 4154 723 3642 313
+Q 3130 -96 2330 -96
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-2c" d="M 384 -691
+L 416 -445
+Q 547 -451 609 -392
+Q 672 -333 688 -229
+Q 704 -125 694 0
+L 384 0
+L 384 698
+L 970 698
+L 970 -112
+Q 970 -429 814 -587
+Q 659 -746 384 -691
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-444" d="M 2083 -1440
+L 2083 -64
+Q 1578 -144 1162 45
+Q 746 234 501 662
+Q 256 1091 256 1725
+Q 256 2358 501 2788
+Q 746 3219 1162 3409
+Q 1578 3600 2083 3520
+L 2083 4576
+L 2560 4576
+L 2560 3520
+Q 3066 3600 3482 3409
+Q 3898 3219 4142 2788
+Q 4387 2358 4387 1725
+Q 4387 1091 4142 662
+Q 3898 234 3482 45
+Q 3066 -144 2560 -64
+L 2560 -1440
+L 2083 -1440
+z
+M 2083 416
+L 2083 3040
+Q 1824 3085 1592 3024
+Q 1360 2963 1179 2800
+Q 998 2637 896 2368
+Q 794 2099 794 1725
+Q 794 1350 898 1081
+Q 1002 813 1184 651
+Q 1366 490 1598 432
+Q 1830 374 2083 416
+z
+M 2560 416
+Q 2813 374 3045 432
+Q 3277 490 3459 650
+Q 3642 810 3746 1078
+Q 3850 1347 3850 1725
+Q 3850 2102 3747 2371
+Q 3645 2640 3464 2803
+Q 3283 2966 3051 3025
+Q 2819 3085 2560 3040
+L 2560 416
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-421"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(71.900009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(129.950012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(187.500015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(241.450027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(291.750031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2c" transform="translate(349.300034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(376.450027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(396.450027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(446.750031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-444" transform="translate(505.500031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(578.050034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(635.600037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2c" transform="translate(695.200043 0)"/>
+    </g>
+    <!-- ряженка, йогурты -->
+    <g style="fill: #182b38" transform="translate(461.414545 306.59354) scale(0.12 -0.12)">
+     <defs>
+      <path id="Manrope-ExtraLight-436" d="M 64 0
+L 1491 1728
+L 128 3456
+L 710 3456
+L 2032 1754
+L 2032 3456
+L 2509 3456
+L 2509 1754
+L 3834 3456
+L 4416 3456
+L 3053 1728
+L 4480 0
+L 3875 0
+L 2509 1702
+L 2509 0
+L 2032 0
+L 2032 1702
+L 669 0
+L 64 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-439" d="M 1910 3862
+Q 1674 3862 1480 3977
+Q 1286 4093 1172 4285
+Q 1059 4477 1059 4714
+L 1485 4714
+Q 1485 4538 1609 4413
+Q 1734 4288 1910 4288
+Q 2086 4288 2209 4413
+Q 2333 4538 2333 4714
+L 2758 4714
+Q 2758 4477 2644 4285
+Q 2531 4093 2337 3977
+Q 2144 3862 1910 3862
+z
+M 3235 3456
+L 3235 0
+L 2733 0
+L 2733 2621
+L 880 0
+L 445 0
+L 445 3456
+L 950 3456
+L 950 867
+L 2803 3456
+L 3235 3456
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-440"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(59.600006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-436" transform="translate(115.400009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(186.400024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(245.150024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(304.800034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(355.100037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2c" transform="translate(411.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(438.15004 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-439" transform="translate(458.15004 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(515.700043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-433" transform="translate(575.300049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(622.050049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(675.300049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(734.900055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(786.000061 0)"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- Творог -->
+    <g style="fill: #182b38" transform="translate(259.875077 363.44995) scale(0.13 -0.13)">
+     <use xlink:href="#Manrope-ExtraLight-422"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(61.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(117.700027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(180.40004 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(242.800049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-433" transform="translate(305.500061 0)"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- Сметана -->
+    <g style="fill: #182b38" transform="translate(410.637126 363.44995) scale(0.13 -0.13)">
+     <use xlink:href="#Manrope-ExtraLight-421"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(74.600006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(148.100021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(208.900024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(262.900024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(321.200027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(384.500031 0)"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <!-- Твёрдые и -->
+    <g style="fill: #182b38" transform="translate(331.332 470.031866) scale(0.12 -0.12)">
+     <defs>
+      <path id="Manrope-ExtraLight-451" d="M 2253 4106
+L 2253 4650
+L 2797 4650
+L 2797 4106
+L 2253 4106
+z
+M 1014 4106
+L 1014 4650
+L 1558 4650
+L 1558 4106
+L 1014 4106
+z
+M 1926 -96
+Q 1421 -96 1046 128
+Q 672 352 464 758
+Q 256 1165 256 1709
+Q 256 2275 461 2689
+Q 666 3104 1035 3328
+Q 1405 3552 1907 3552
+Q 2422 3552 2785 3315
+Q 3149 3078 3334 2636
+Q 3520 2195 3498 1581
+L 2970 1581
+L 2970 1766
+Q 2960 2422 2696 2752
+Q 2432 3082 1923 3082
+Q 1379 3082 1094 2730
+Q 810 2378 810 1728
+Q 810 1094 1094 747
+Q 1379 400 1907 400
+Q 2262 400 2526 565
+Q 2790 730 2944 1037
+L 3437 858
+Q 3232 403 2832 153
+Q 2432 -96 1926 -96
+z
+M 630 1581
+L 630 2010
+L 3226 2010
+L 3226 1581
+L 630 1581
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-422"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(59.850006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-451" transform="translate(113.800018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(172.550018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(232.150024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(292.550034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(360.700043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(419.450043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(439.450043 0)"/>
+    </g>
+    <!-- полутвёрдые сыры -->
+    <g style="fill: #182b38" transform="translate(306.504188 484.377866) scale(0.12 -0.12)">
+     <use xlink:href="#Manrope-ExtraLight-43f"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(57.550003 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(117.150009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(175.200012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(228.450012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(279.550018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-451" transform="translate(333.500031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(392.250031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(451.850037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(512.250046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(580.400055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(639.150055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(659.150055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(714.900055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(783.050064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(842.65007 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="text_14">
+    <!-- ¹ Сметана показана отдельно. Размер кругов не отражает мощности. -->
+    <g style="fill: #4e6472" transform="translate(75.8016 548.26785) scale(0.115 -0.115)">
+     <defs>
+      <path id="Manrope-ExtraLight-420" d="M 448 0
+L 448 4608
+L 2250 4608
+Q 2317 4608 2405 4603
+Q 2493 4598 2579 4582
+Q 2947 4525 3200 4328
+Q 3453 4131 3582 3830
+Q 3712 3530 3712 3168
+Q 3712 2803 3581 2504
+Q 3450 2205 3197 2006
+Q 2944 1808 2579 1750
+Q 2493 1738 2403 1731
+Q 2314 1725 2250 1725
+L 966 1725
+L 966 0
+L 448 0
+z
+M 966 2221
+L 2234 2221
+Q 2291 2221 2368 2227
+Q 2445 2234 2518 2250
+Q 2749 2301 2893 2441
+Q 3037 2582 3107 2772
+Q 3178 2963 3178 3168
+Q 3178 3370 3107 3562
+Q 3037 3754 2893 3894
+Q 2749 4035 2518 4083
+Q 2445 4102 2368 4107
+Q 2291 4112 2234 4112
+L 966 4112
+L 966 2221
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-b9"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(32.5 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-421" transform="translate(52.5 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(124.400009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(194.100021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(252.850021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(303.950027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(359.850037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(419.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(475.400055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(495.400055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(552.950058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(612.550064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(662.850067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-437" transform="translate(718.750076 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(769.600082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(825.500092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(885.150101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(941.05011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(961.05011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1020.650116 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1071.750122 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1132.150131 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(1190.900131 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(1248.950134 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1303.000137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1362.650146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(1422.250153 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1448.400146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-420" transform="translate(1468.400146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1529.400162 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-437" transform="translate(1585.300171 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(1636.150177 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1705.850189 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1764.600189 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1824.200195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1844.200195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1894.500198 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(1954.100204 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-433" transform="translate(2007.350204 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(2054.100204 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(2113.700211 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2167.650223 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(2187.650223 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(2247.300232 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2306.050232 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(2326.050232 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(2385.650238 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(2436.750244 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(2496.35025 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-436" transform="translate(2552.250259 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(2623.250275 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(2679.150284 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(2737.900284 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2789.00029 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(2809.00029 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(2878.700302 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-449" transform="translate(2938.300308 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(3015.400314 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(3075.050323 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(3134.65033 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(3190.40033 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(3241.500336 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(3299.050339 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_10">
+    <path d="M 707.766912 260.63478
+L 1078.132608 260.63478
+Q 1087.838208 260.63478 1087.838208 250.28928
+L 1087.838208 189.45774
+Q 1087.838208 179.11224 1078.132608 179.11224
+L 707.766912 179.11224
+Q 698.061312 179.11224 698.061312 189.45774
+L 698.061312 250.28928
+Q 698.061312 260.63478 707.766912 260.63478
+z
+" clip-path="url(#p38f946429d)" style="fill: #f1f4f4"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 707.766912 348.36462
+L 1078.132608 348.36462
+Q 1087.838208 348.36462 1087.838208 338.01912
+L 1087.838208 277.18758
+Q 1087.838208 266.84208 1078.132608 266.84208
+L 707.766912 266.84208
+Q 698.061312 266.84208 698.061312 277.18758
+L 698.061312 338.01912
+Q 698.061312 348.36462 707.766912 348.36462
+z
+" clip-path="url(#p38f946429d)" style="fill: #f1f4f4"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 707.766912 436.09446
+L 1078.132608 436.09446
+Q 1087.838208 436.09446 1087.838208 425.74896
+L 1087.838208 364.91742
+Q 1087.838208 354.57192 1078.132608 354.57192
+L 707.766912 354.57192
+Q 698.061312 354.57192 698.061312 364.91742
+L 698.061312 425.74896
+Q 698.061312 436.09446 707.766912 436.09446
+z
+" clip-path="url(#p38f946429d)" style="fill: #f1f4f4"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 707.766912 523.8243
+L 1078.132608 523.8243
+Q 1087.838208 523.8243 1087.838208 513.4788
+L 1087.838208 452.64726
+Q 1087.838208 442.30176 1078.132608 442.30176
+L 707.766912 442.30176
+Q 698.061312 442.30176 698.061312 452.64726
+L 698.061312 513.4788
+Q 698.061312 523.8243 707.766912 523.8243
+z
+" clip-path="url(#p38f946429d)" style="fill: #f1f4f4"/>
+   </g>
+   <g id="text_15">
+    <!-- Где проверять RE:PRO -->
+    <g style="fill: #182b38" transform="translate(702.72 146.7294) scale(0.19 -0.19)">
+     <defs>
+      <path id="Manrope-ExtraLight-413" d="M 448 0
+L 448 4608
+L 3456 4608
+L 3456 3795
+L 1318 3795
+L 1318 0
+L 448 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-413"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(55 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(119.500015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(180.300018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(200.300018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(262.400024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(324.800034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(387.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(444.200058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(505.000061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(567.40007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(626.800079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(680.800079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(738.800079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-52" transform="translate(758.800079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-45" transform="translate(825.800095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-3a" transform="translate(884.800095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-50" transform="translate(920.500092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-52" transform="translate(985.500107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-4f" transform="translate(1052.500122 0)"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- CUP / DESSERT / DIP -->
+    <g style="fill: #27689b" transform="translate(716.30784 205.13241) scale(0.115 -0.115)">
+     <defs>
+      <path id="Manrope-ExtraLight-43" d="M 2426 -96
+Q 1734 -96 1233 205
+Q 733 506 462 1046
+Q 192 1587 192 2304
+Q 192 3021 462 3561
+Q 733 4102 1233 4403
+Q 1734 4704 2426 4704
+Q 3219 4704 3758 4310
+Q 4298 3917 4518 3245
+L 3642 3002
+Q 3514 3421 3210 3653
+Q 2906 3885 2426 3885
+Q 1987 3885 1694 3689
+Q 1402 3494 1254 3139
+Q 1107 2784 1107 2304
+Q 1107 1824 1254 1469
+Q 1402 1114 1694 918
+Q 1987 723 2426 723
+Q 2906 723 3210 956
+Q 3514 1190 3642 1606
+L 4518 1363
+Q 4298 691 3758 297
+Q 3219 -96 2426 -96
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-55" d="M 2323 -96
+Q 1766 -96 1344 129
+Q 922 355 685 764
+Q 448 1174 448 1728
+L 448 4602
+L 1331 4608
+L 1331 1734
+Q 1331 1507 1408 1321
+Q 1485 1136 1621 1001
+Q 1757 867 1937 795
+Q 2118 723 2323 723
+Q 2534 723 2715 796
+Q 2896 870 3030 1004
+Q 3165 1139 3240 1324
+Q 3315 1510 3315 1734
+L 3315 4608
+L 4198 4608
+L 4198 1728
+Q 4198 1174 3961 764
+Q 3725 355 3302 129
+Q 2880 -96 2323 -96
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-2f" d="M 1613 4608
+L 2483 4608
+L 1254 0
+L 384 0
+L 1613 4608
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-44" d="M 448 0
+L 448 4608
+L 1939 4608
+Q 1994 4608 2163 4605
+Q 2333 4602 2490 4582
+Q 3046 4515 3433 4195
+Q 3821 3875 4022 3382
+Q 4224 2890 4224 2304
+Q 4224 1718 4022 1225
+Q 3821 733 3433 413
+Q 3046 93 2490 26
+Q 2333 6 2163 3
+Q 1994 0 1939 0
+L 448 0
+z
+M 1331 819
+L 1939 819
+Q 2026 819 2173 824
+Q 2320 829 2438 851
+Q 2739 912 2929 1133
+Q 3120 1354 3211 1664
+Q 3302 1974 3302 2304
+Q 3302 2650 3208 2960
+Q 3114 3270 2922 3484
+Q 2730 3699 2438 3757
+Q 2320 3782 2173 3785
+Q 2026 3789 1939 3789
+L 1331 3789
+L 1331 819
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-53" d="M 2189 -96
+Q 1677 -96 1265 85
+Q 854 266 590 603
+Q 326 941 256 1408
+L 1165 1542
+Q 1261 1146 1561 931
+Q 1862 717 2246 717
+Q 2461 717 2662 784
+Q 2864 851 2993 982
+Q 3123 1114 3123 1306
+Q 3123 1376 3102 1441
+Q 3082 1507 3034 1564
+Q 2986 1622 2898 1673
+Q 2810 1725 2675 1766
+L 1478 2118
+Q 1344 2157 1166 2227
+Q 989 2298 822 2429
+Q 656 2560 545 2776
+Q 435 2992 435 3322
+Q 435 3786 668 4093
+Q 902 4400 1292 4550
+Q 1683 4701 2157 4698
+Q 2634 4691 3008 4534
+Q 3382 4378 3635 4078
+Q 3888 3779 4000 3347
+L 3059 3187
+Q 3008 3411 2870 3564
+Q 2733 3718 2542 3798
+Q 2352 3878 2144 3885
+Q 1939 3891 1758 3828
+Q 1578 3766 1464 3648
+Q 1350 3530 1350 3366
+Q 1350 3216 1443 3121
+Q 1536 3027 1677 2969
+Q 1818 2912 1965 2874
+L 2765 2656
+Q 2944 2608 3161 2529
+Q 3379 2451 3579 2312
+Q 3779 2173 3908 1945
+Q 4038 1718 4038 1370
+Q 4038 998 3883 721
+Q 3728 445 3465 264
+Q 3203 83 2872 -6
+Q 2541 -96 2189 -96
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-54" d="M 1517 0
+L 1517 3795
+L 64 3795
+L 64 4608
+L 3840 4608
+L 3840 3795
+L 2387 3795
+L 2387 0
+L 1517 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-49" d="M 512 0
+L 512 4608
+L 1382 4608
+L 1382 0
+L 512 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-43"/>
+     <use xlink:href="#Manrope-ExtraLight-55" transform="translate(74.600006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-50" transform="translate(147.200012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(212.200027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2f" transform="translate(232.200027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(277.000031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44" transform="translate(297.000031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-45" transform="translate(368.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-53" transform="translate(427.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-53" transform="translate(494.100052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-45" transform="translate(561.200058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-52" transform="translate(620.200058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-54" transform="translate(687.200073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(748.200089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2f" transform="translate(768.200089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(813.000092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44" transform="translate(833.000092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-49" transform="translate(904.000107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-50" transform="translate(933.600113 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- Анна — CUP и DESSERT. Щучье — сырьё и DIP. -->
+    <g style="fill: #182b38" transform="translate(716.30784 225.79866) scale(0.114 -0.114)">
+     <defs>
+      <path id="Manrope-ExtraLight-2014" d="M 384 1734
+L 384 2304
+L 4608 2304
+L 4608 1734
+L 384 1734
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-410"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(66.450012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(128.200027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(189.950043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(247.250046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2014" transform="translate(267.250046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(345.250061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43" transform="translate(365.250061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-55" transform="translate(438.700073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-50" transform="translate(510.400085 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(573.700089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(593.700089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(653.850098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44" transform="translate(673.850098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-45" transform="translate(743.400101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-53" transform="translate(801.650101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-53" transform="translate(866.700104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-45" transform="translate(931.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-52" transform="translate(990.000107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-54" transform="translate(1055.55011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(1116.050125 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1145.550125 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-429" transform="translate(1165.550125 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(1261.500137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-447" transform="translate(1316.900146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(1373.95015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1430.250153 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1490.200165 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2014" transform="translate(1510.200165 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1588.20018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1608.20018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(1665.400192 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1738.150208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(1799.35022 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-451" transform="translate(1855.650223 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1915.600235 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1935.600235 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1995.750244 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44" transform="translate(2015.750244 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-49" transform="translate(2085.300247 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-50" transform="translate(2112.550247 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2175.85025 0)"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- Проверить рецептуру, фасовку и свободную смену. -->
+    <g style="fill: #4e6472" transform="translate(716.30784 243.73449) scale(0.103 -0.103)">
+     <defs>
+      <path id="Manrope-ExtraLight-41f" d="M 448 0
+L 448 4608
+L 4010 4608
+L 4010 0
+L 3491 0
+L 3491 4112
+L 966 4112
+L 966 0
+L 448 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-44e" d="M 3219 -96
+Q 2768 -96 2429 96
+Q 2090 288 1888 640
+Q 1686 992 1642 1469
+L 966 1469
+L 966 0
+L 445 0
+L 445 3456
+L 966 3456
+L 966 1987
+L 1638 1987
+Q 1683 2474 1888 2824
+Q 2093 3174 2433 3363
+Q 2774 3552 3222 3552
+Q 3738 3552 4107 3318
+Q 4477 3085 4673 2675
+Q 4870 2266 4870 1734
+Q 4870 1190 4670 777
+Q 4470 365 4100 134
+Q 3731 -96 3219 -96
+z
+M 3206 400
+Q 3770 400 4045 768
+Q 4320 1136 4320 1731
+Q 4320 2339 4043 2697
+Q 3766 3056 3213 3056
+Q 2682 3056 2400 2702
+Q 2118 2349 2118 1734
+Q 2118 1126 2396 763
+Q 2675 400 3206 400
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-41f"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(69.650009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(129.250015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(188.850021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(242.800034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(301.550034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(361.15004 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(418.700043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(469.800049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(523.850052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(543.850052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(603.450058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-446" transform="translate(662.200058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(724.500061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(783.250061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(840.800064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(891.90007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(945.15007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(1004.750076 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2c" transform="translate(1058.000076 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1085.15007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-444" transform="translate(1105.15007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1177.700073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1233.600082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1289.350082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1348.950089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1402.900101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(1453.200104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1506.450104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1526.450104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1584.000107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1604.000107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1659.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1713.700119 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-431" transform="translate(1773.300125 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1831.850128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1891.450134 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1951.850143 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(2011.500153 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44e" transform="translate(2064.750153 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2144.850159 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(2164.850159 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(2220.600159 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(2290.300171 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(2349.050171 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(2408.70018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2461.95018 0)"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- GO -->
+    <g style="fill: #b17120" transform="translate(716.30784 292.86225) scale(0.115 -0.115)">
+     <defs>
+      <path id="Manrope-ExtraLight-47" d="M 2368 -96
+Q 1933 -96 1539 59
+Q 1146 214 843 518
+Q 541 822 366 1270
+Q 192 1718 192 2304
+Q 192 3069 485 3605
+Q 778 4141 1272 4422
+Q 1766 4704 2368 4704
+Q 3258 4704 3766 4291
+Q 4275 3878 4448 3123
+L 3558 2995
+Q 3434 3398 3150 3640
+Q 2867 3882 2426 3885
+Q 1987 3891 1696 3696
+Q 1405 3501 1259 3142
+Q 1114 2784 1114 2304
+Q 1114 1824 1259 1472
+Q 1405 1120 1696 925
+Q 1987 730 2426 723
+Q 2723 717 2964 825
+Q 3206 934 3372 1168
+Q 3539 1402 3610 1766
+L 2880 1766
+L 2880 2438
+L 4538 2438
+Q 4544 2397 4547 2291
+Q 4550 2186 4550 2170
+Q 4550 1507 4281 995
+Q 4013 483 3523 193
+Q 3034 -96 2368 -96
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-47"/>
+     <use xlink:href="#Manrope-ExtraLight-4f" transform="translate(74.100006 0)"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- Анна — кандидат на приготовление основы. -->
+    <g style="fill: #182b38" transform="translate(716.30784 313.5285) scale(0.114 -0.114)">
+     <use xlink:href="#Manrope-ExtraLight-410"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(66.450012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(128.200027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(189.950043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(247.250046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2014" transform="translate(267.250046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(345.250061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(365.250061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(418.350067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(475.65007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(537.400085 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(600.150101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(660.30011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(723.050125 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(780.350128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(833.100128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(853.100128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(914.850143 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(972.150146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(992.150146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1052.300156 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1113.500168 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-433" transform="translate(1173.650177 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1221.400177 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1282.800186 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1335.550186 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1396.950195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(1452.500198 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1512.550201 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1572.500214 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1634.250229 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1694.400238 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1754.35025 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1774.35025 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1835.750259 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1892.950272 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1954.700287 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(2016.100296 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(2071.650299 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2144.400314 0)"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- Для пауча с крышкой искать подтверждённую линию. -->
+    <g style="fill: #4e6472" transform="translate(716.30784 331.472377) scale(0.103 -0.103)">
+     <defs>
+      <path id="Manrope-ExtraLight-414" d="M 230 -768
+L 230 496
+Q 490 496 650 627
+Q 810 758 898 982
+Q 986 1206 1032 1484
+Q 1078 1763 1107 2058
+Q 1152 2477 1179 2872
+Q 1206 3267 1228 3688
+Q 1251 4109 1277 4611
+L 4147 4608
+L 4147 496
+L 4480 496
+L 4480 -768
+L 3962 -768
+L 3962 0
+L 749 0
+L 749 -768
+L 230 -768
+z
+M 1178 496
+L 3629 496
+L 3629 4112
+L 1763 4115
+Q 1741 3734 1723 3380
+Q 1706 3027 1680 2668
+Q 1654 2310 1616 1917
+Q 1578 1552 1533 1285
+Q 1488 1018 1406 826
+Q 1325 634 1178 496
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-448" d="M 445 0
+L 445 3456
+L 950 3456
+L 950 477
+L 2192 477
+L 2192 3456
+L 2698 3456
+L 2698 477
+L 3936 477
+L 3936 3456
+L 4438 3456
+L 4438 0
+L 445 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-414"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(74.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(132.050018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(187.850021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(207.850021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(265.400024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(321.300034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-447" transform="translate(374.550034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(429.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(485.400055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(505.400055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(561.150055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(581.150055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(631.450058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(691.050064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-448" transform="translate(759.200073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(835.550079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(885.850082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-439" transform="translate(945.450089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1003.000092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1023.000092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1080.550095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1136.300095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1186.600098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1242.500107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(1293.600113 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1347.650116 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1367.650116 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1425.200119 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1484.800125 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1545.200134 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1596.30014 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1650.250153 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1709.000153 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-436" transform="translate(1768.600159 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1839.600174 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-451" transform="translate(1900.000183 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1958.750183 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(2018.400192 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(2078.050201 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44e" transform="translate(2131.300201 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2211.400208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(2231.400208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(2289.450211 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(2347.000214 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(2406.650223 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44e" transform="translate(2464.200226 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2544.300232 0)"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- BALANCE -->
+    <g style="fill: #0b7866" transform="translate(716.30784 380.59209) scale(0.115 -0.115)">
+     <defs>
+      <path id="Manrope-ExtraLight-42" d="M 448 0
+L 448 4608
+L 2291 4608
+Q 2784 4608 3088 4411
+Q 3392 4214 3533 3916
+Q 3674 3619 3674 3315
+Q 3674 2928 3499 2672
+Q 3325 2416 3021 2330
+L 3021 2490
+Q 3453 2400 3669 2089
+Q 3885 1779 3885 1395
+Q 3885 982 3733 668
+Q 3581 355 3270 177
+Q 2960 0 2490 0
+L 448 0
+z
+M 1331 819
+L 2400 819
+Q 2576 819 2713 894
+Q 2851 970 2929 1106
+Q 3008 1242 3008 1427
+Q 3008 1590 2941 1718
+Q 2874 1846 2738 1921
+Q 2602 1997 2400 1997
+L 1331 1997
+L 1331 819
+z
+M 1331 2810
+L 2278 2810
+Q 2426 2810 2541 2861
+Q 2656 2912 2723 3019
+Q 2790 3126 2790 3296
+Q 2790 3507 2659 3651
+Q 2528 3795 2278 3795
+L 1331 3795
+L 1331 2810
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-41" d="M 128 0
+L 1536 4608
+L 2835 4608
+L 4243 0
+L 3347 0
+L 2093 4064
+L 2259 4064
+L 1024 0
+L 128 0
+z
+M 973 960
+L 973 1773
+L 3405 1773
+L 3405 960
+L 973 960
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-4c" d="M 512 0
+L 512 4608
+L 1382 4608
+L 1382 813
+L 3366 813
+L 3366 0
+L 512 0
+z
+" transform="scale(0.015625)"/>
+      <path id="Manrope-ExtraLight-4e" d="M 448 0
+L 448 4608
+L 1331 4608
+L 3334 1536
+L 3334 4608
+L 4218 4608
+L 4218 0
+L 3334 0
+L 1331 3072
+L 1331 0
+L 448 0
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-42"/>
+     <use xlink:href="#Manrope-ExtraLight-41" transform="translate(63.700012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-4c" transform="translate(132.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-41" transform="translate(186.100021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-4e" transform="translate(254.400024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43" transform="translate(327.300034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-45" transform="translate(401.90004 0)"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <!-- Медынь — кандидат по кисломолочному профилю. -->
+    <g style="fill: #182b38" transform="translate(716.30784 401.25834) scale(0.114 -0.114)">
+     <use xlink:href="#Manrope-ExtraLight-41c"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(85.300018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(145.250031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(208.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(280.750061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(342.500076 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(398.800079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2014" transform="translate(418.800079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(496.800095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(516.800095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(569.900101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(627.200104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(688.950119 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(751.700134 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(811.850143 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(874.600159 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(931.900162 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(984.650162 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1004.650162 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1064.800171 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1126.20018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1146.20018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1199.300186 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1259.450195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(1316.650208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1376.700211 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(1438.10022 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1510.000229 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(1571.400238 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1631.450241 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-447" transform="translate(1692.85025 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1749.900253 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1811.650269 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(1873.050278 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(1944.950287 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2000.350296 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(2020.350296 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(2080.500305 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(2141.700317 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-444" transform="translate(2203.100327 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(2277.850342 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(2338.000351 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44e" transform="translate(2398.050354 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2482.15036 0)"/>
+    </g>
+   </g>
+   <g id="text_24">
+    <!-- Сверить резерв. Анна — запасной вариант. -->
+    <g style="fill: #4e6472" transform="translate(716.30784 419.202217) scale(0.103 -0.103)">
+     <use xlink:href="#Manrope-ExtraLight-421"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(71.900009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(125.850021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(184.600021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(244.200027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(301.750031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44c" transform="translate(352.850037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(406.90004 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(426.90004 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(486.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-437" transform="translate(545.250046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(596.100052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(654.850052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(714.450058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(768.40007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(794.550064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-410" transform="translate(814.550064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(878.550079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(938.200089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(997.850098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1053.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2014" transform="translate(1073.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1151.750122 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-437" transform="translate(1171.750122 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1222.600128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1278.500137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1336.05014 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1391.95015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1447.70015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1507.350159 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-439" transform="translate(1566.950165 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1624.500168 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1644.500168 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1698.45018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1754.350189 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1813.950195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1871.500198 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1927.400208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1987.050217 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2038.150223 0)"/>
+    </g>
+   </g>
+   <g id="text_25">
+    <!-- CLEAR -->
+    <g style="fill: #7951a6" transform="translate(716.30784 468.32193) scale(0.115 -0.115)">
+     <use xlink:href="#Manrope-ExtraLight-43"/>
+     <use xlink:href="#Manrope-ExtraLight-4c" transform="translate(74.600006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-45" transform="translate(128.700012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-41" transform="translate(187.700012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-52" transform="translate(256.000015 0)"/>
+    </g>
+   </g>
+   <g id="text_26">
+    <!-- Маслянино — перспективный кандидат. -->
+    <g style="fill: #182b38" transform="translate(716.30784 489.071008) scale(0.114 -0.114)">
+     <use xlink:href="#Manrope-ExtraLight-41c"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(85.300018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(142.600021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(199.800034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(259.850037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(317.700043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(379.450058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(439.600067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(501.350082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(562.750092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2014" transform="translate(582.750092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(660.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(680.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(740.900116 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(800.850128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(862.05014 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(919.250153 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(979.400162 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1039.350174 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1092.45018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1145.20018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1205.350189 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1260.900192 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(1322.650208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-439" transform="translate(1395.400223 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1455.550232 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1475.550232 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1528.650238 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1585.950241 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1647.700256 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1710.450272 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1770.600281 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1833.350296 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1890.650299 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(1943.400299 0)"/>
+    </g>
+   </g>
+   <g id="text_27">
+    <!-- УВТ-молоко само по себе не подтверждает выпуск CLEAR. -->
+    <g style="fill: #4e6472" transform="translate(716.30784 506.92401) scale(0.103 -0.103)">
+     <use xlink:href="#Manrope-ExtraLight-423"/>
+     <use xlink:href="#Manrope-ExtraLight-412" transform="translate(62.550003 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-422" transform="translate(124.150009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2d" transform="translate(184.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(226.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(295.700027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(355.300034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(413.350037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(472.950043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(523.250046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(582.850052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(602.850052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(658.600052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(714.500061 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(784.200073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(843.800079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(863.800079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(921.350082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(980.950089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1000.950089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1056.700089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-431" transform="translate(1115.450089 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1174.000092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1232.750092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1252.750092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1312.400101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1371.150101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1391.150101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1448.700104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1508.30011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1568.700119 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1619.800125 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1673.750137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1732.500137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-436" transform="translate(1792.100143 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1863.100159 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1923.500168 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1979.400177 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(2038.150177 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2089.250183 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(2109.250183 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(2163.200195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(2231.350204 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(2288.900208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(2342.150208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(2397.900208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2448.200211 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43" transform="translate(2468.200211 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-4c" transform="translate(2540.10022 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-45" transform="translate(2591.500229 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-41" transform="translate(2648.750229 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-52" transform="translate(2712.750244 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2776.300247 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="patch_14">
+    <path d="M 77.810688 657.62496
+L 1058.844672 657.62496
+Q 1084.419072 657.62496 1084.419072 655.57296
+L 1084.419072 576.44784
+Q 1084.419072 574.39584 1058.844672 574.39584
+L 77.810688 574.39584
+Q 52.236288 574.39584 52.236288 576.44784
+L 52.236288 655.57296
+Q 52.236288 657.62496 77.810688 657.62496
+z
+" clip-path="url(#p429d7ce9e3)" style="fill: #eaf0f2"/>
+   </g>
+   <g id="text_28">
+    <!-- Бугуруслан -->
+    <g style="fill: #182b38" transform="translate(81.902592 599.6916) scale(0.12 -0.12)">
+     <defs>
+      <path id="Manrope-ExtraLight-411" d="M 448 0
+L 448 4608
+L 3610 4608
+L 3610 3795
+L 1318 3795
+L 1318 2918
+L 2394 2918
+Q 2458 2918 2573 2913
+Q 2688 2909 2778 2899
+Q 3174 2858 3438 2654
+Q 3702 2451 3835 2139
+Q 3968 1827 3968 1459
+Q 3968 1091 3837 779
+Q 3706 467 3442 264
+Q 3178 61 2778 19
+Q 2688 10 2574 5
+Q 2461 0 2394 0
+L 448 0
+z
+M 1318 813
+L 2355 813
+Q 2422 813 2502 819
+Q 2582 826 2650 838
+Q 2915 896 3003 1085
+Q 3091 1274 3091 1459
+Q 3091 1648 3003 1835
+Q 2915 2022 2650 2080
+Q 2582 2096 2502 2101
+Q 2422 2106 2355 2106
+L 1318 2106
+L 1318 813
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-411"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(65.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-433" transform="translate(122.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(170.500015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(227.500015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(289.900024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(346.900024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(405.200027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(466.700043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(525.000046 0)"/>
+    </g>
+   </g>
+   <g id="text_29">
+    <!-- Молочная продукция и масло по профилю ООО. -->
+    <g style="fill: #182b38" transform="translate(81.902592 626.65425) scale(0.115 -0.115)">
+     <defs>
+      <path id="Manrope-ExtraLight-41e" d="M 2330 -96
+Q 1638 -96 1161 208
+Q 685 512 438 1053
+Q 192 1594 192 2304
+Q 192 3014 438 3555
+Q 685 4096 1161 4400
+Q 1638 4704 2330 4704
+Q 3018 4704 3494 4400
+Q 3971 4096 4217 3555
+Q 4464 3014 4464 2304
+Q 4464 1594 4217 1053
+Q 3971 512 3494 208
+Q 3018 -96 2330 -96
+z
+M 2330 403
+Q 2858 400 3210 640
+Q 3562 880 3738 1310
+Q 3914 1741 3914 2304
+Q 3914 2867 3738 3294
+Q 3562 3722 3210 3962
+Q 2858 4202 2330 4205
+Q 1802 4208 1451 3968
+Q 1101 3728 925 3297
+Q 749 2867 746 2304
+Q 739 1741 916 1313
+Q 1094 886 1448 646
+Q 1802 406 2330 403
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Manrope-ExtraLight-41c"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(84.300018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(143.900024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(201.950027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-447" transform="translate(261.550034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(316.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(376.150055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(432.050064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(487.850067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(507.850067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(565.40007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(625.000076 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(684.600082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(745.000092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(798.250092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-446" transform="translate(848.550095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(910.850098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(968.400101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1024.200104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1044.200104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1101.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(1121.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1191.450119 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1247.350128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(1303.100128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1361.150131 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1420.750137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1440.750137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1498.30014 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1557.900146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1577.900146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1635.45015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1695.050156 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-444" transform="translate(1754.650162 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1827.200165 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(1884.750168 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44e" transform="translate(1942.800171 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(2022.900177 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-41e" transform="translate(2042.900177 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-41e" transform="translate(2115.650192 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-41e" transform="translate(2188.400208 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2261.150223 0)"/>
+    </g>
+   </g>
+   <g id="text_30">
+    <!-- Статус площадки в группе требует подтверждения. -->
+    <g style="fill: #4e6472" transform="translate(81.902592 646.35345) scale(0.115 -0.115)">
+     <use xlink:href="#Manrope-ExtraLight-421"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(71.900009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(123.000015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(178.900024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(230.000031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(283.250031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(339.000031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(359.000031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(416.550034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(474.600037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-449" transform="translate(534.200043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(611.300049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(667.200058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(727.600067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(777.90007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(835.450073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(855.450073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(909.400085 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-433" transform="translate(929.400085 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(976.150085 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(1035.750092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1089.000092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1146.550095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1204.100098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1262.850098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1282.850098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1333.950104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1393.55011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-431" transform="translate(1452.30011 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(1510.850113 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1564.100113 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1622.850113 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1673.950119 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1693.950119 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1751.500122 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1811.100128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1871.500137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1922.600143 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1976.550156 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(2035.300156 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-436" transform="translate(2094.900162 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(2165.900177 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(2226.300186 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(2285.050186 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(2344.700195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(2402.250198 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2458.050201 0)"/>
+    </g>
+   </g>
+   <g id="text_31">
+    <!-- Пайвино -->
+    <g style="fill: #182b38" transform="translate(596.45952 599.6916) scale(0.12 -0.12)">
+     <use xlink:href="#Manrope-ExtraLight-41f"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(73.400009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-439" transform="translate(131.700012 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(193.800018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(250.500031 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(312.600037 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(375.90004 0)"/>
+    </g>
+   </g>
+   <g id="text_32">
+    <!-- Молочная продукция по историческим данным. -->
+    <g style="fill: #182b38" transform="translate(596.45952 626.65425) scale(0.115 -0.115)">
+     <use xlink:href="#Manrope-ExtraLight-41c"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(84.300018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(143.900024 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(201.950027 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-447" transform="translate(261.550034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(316.500046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(376.150055 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(432.050064 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(487.850067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(507.850067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(565.40007 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(625.000076 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(684.600082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(745.000092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(798.250092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-446" transform="translate(848.550095 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(910.850098 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44f" transform="translate(968.400101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1024.200104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(1044.200104 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1101.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1161.350113 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1181.350113 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1238.900116 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1294.650116 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1345.750122 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1405.350128 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1464.950134 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-447" transform="translate(1522.500137 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1577.45015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1636.20015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1691.95015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(1742.250153 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(1799.800156 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1869.500168 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-434" transform="translate(1889.500168 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1949.900177 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(2005.800186 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(2065.450195 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(2125.100204 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43c" transform="translate(2193.250214 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2262.950226 0)"/>
+    </g>
+   </g>
+   <g id="text_33">
+    <!-- Текущий выпуск и загрузка не установлены. -->
+    <g style="fill: #4e6472" transform="translate(596.45952 646.362434) scale(0.115 -0.115)">
+     <use xlink:href="#Manrope-ExtraLight-422"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(59.850006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(118.600006 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(168.900009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-449" transform="translate(222.150009 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(299.250015 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-439" transform="translate(356.800018 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(414.350021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(434.350021 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(488.300034 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43f" transform="translate(556.450043 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(614.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(667.250046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(723.000046 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(773.300049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-438" transform="translate(793.300049 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(850.850052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-437" transform="translate(870.850052 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(921.700058 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-433" transform="translate(977.600067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-440" transform="translate(1024.350067 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(1083.950073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-437" transform="translate(1137.200073 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43a" transform="translate(1188.050079 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1238.350082 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1294.250092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1314.250092 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1373.900101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-20" transform="translate(1432.650101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-443" transform="translate(1452.650101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-441" transform="translate(1505.900101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-442" transform="translate(1561.650101 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-430" transform="translate(1612.750107 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1668.650116 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43e" transform="translate(1728.300125 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-432" transform="translate(1787.900131 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43b" transform="translate(1841.850143 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-435" transform="translate(1899.900146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-43d" transform="translate(1958.650146 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-44b" transform="translate(2018.300156 0)"/>
+     <use xlink:href="#Manrope-ExtraLight-2e" transform="translate(2086.450165 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p645fb80ef6">
+   <rect x="123.400848" y="103.284" width="475.502305" height="445.968"/>
+  </clipPath>
+  <clipPath id="p38f946429d">
+   <rect x="702.72" y="124.488" width="388.224" height="413.82"/>
+  </clipPath>
+  <clipPath id="p429d7ce9e3">
+   <rect x="64.512" y="574.56" width="1022.976" height="82.08"/>
+  </clipPath>
+ </defs>
+</svg>
