@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Карта восприятия и цен: ЭкоНива «Эрикота»</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background-color: #121316;
+      color: #f3f4f6;
+      margin: 0;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    .glass-card {
+      background: #1b1d22;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .btn-preset {
+      transition: all 0.18s ease;
+    }
+    .btn-preset:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    .btn-preset.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.4);
+    }
+    .filter-pill {
+      transition: all 0.2s ease;
+    }
+    .filter-pill.inactive {
+      opacity: 0.42;
+      filter: grayscale(65%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-5 md:p-6">
+
+  <!-- Main Card Container -->
+  <div class="glass-card rounded-2xl w-full max-w-[1440px] mx-auto flex flex-col overflow-hidden">
+
+    <!-- Header Bar -->
+    <div class="px-4 sm:px-6 pt-4 sm:pt-5 pb-3 border-b border-white/[0.07] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white">
+          3D Карта восприятия и цен: ЭкоНива «Эрикота»
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-400 mt-0.5">
+          Трёхмерное позиционирование: Удобство и вкус (X) × Белок и сытость (Y) × Розничная цена в ₽ (Z)
+        </p>
+      </div>
+
+      <!-- Top Right Controls: Label Toggle & Export PNG -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Label Density Toggle -->
+        <div class="flex items-center bg-[#121316] border border-white/10 rounded-xl p-1 text-xs">
+          <button id="lblAllBtn" class="px-2.5 py-1.5 rounded-lg font-medium bg-white/10 text-white transition">
+            Все подписи
+          </button>
+          <button id="lblKeyBtn" class="px-2.5 py-1.5 rounded-lg font-medium text-gray-400 hover:text-white transition">
+            Ключевые
+          </button>
+          <button id="lblNoneBtn" class="px-2.5 py-1.5 rounded-lg font-medium text-gray-400 hover:text-white transition">
+            Скрыть
+          </button>
+        </div>
+
+        <!-- Export PNG Button -->
+        <button id="exportPngBtn" class="flex items-center gap-2 bg-[#23262e] hover:bg-[#2d313b] active:scale-[0.98] text-gray-100 border border-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition shadow-sm">
+          <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          <span>Сохранить PNG</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Camera Presets & Zoom Toolbar -->
+    <div class="px-4 sm:px-6 py-2.5 bg-[#16181d] border-b border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
+      <!-- Camera View Presets -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="presetGroup">
+        <span class="text-xs text-gray-500 mr-1 hidden sm:inline">Ракурс камеры:</span>
+        <button data-preset="iso" class="btn-preset active px-3 py-1.5 rounded-xl text-xs font-medium border border-white/10 bg-white/[0.04] text-gray-200">
+          3D Изометрия
+        </button>
+        <button data-preset="top" class="btn-preset px-3 py-1.5 rounded-xl text-xs font-medium border border-white/10 bg-white/[0.04] text-gray-200">
+          Удобство × Белок (2D)
+        </button>
+        <button data-preset="front" class="btn-preset px-3 py-1.5 rounded-xl text-xs font-medium border border-white/10 bg-white/[0.04] text-gray-200">
+          Удобство × Цена
+        </button>
+        <button data-preset="side" class="btn-preset px-3 py-1.5 rounded-xl text-xs font-medium border border-white/10 bg-white/[0.04] text-gray-200">
+          Белок × Цена
+        </button>
+      </div>
+
+      <!-- Zoom & Hint Controls -->
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] text-gray-400 hidden xl:inline mr-2">
+          Вращение: перетаскивание мышью / пальцем • Масштаб: колёсико
+        </span>
+        <button id="zoomOutBtn" title="Отдалить" class="w-8 h-8 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 flex items-center justify-center text-gray-200 text-base font-semibold transition">
+          −
+        </button>
+        <button id="zoomInBtn" title="Приблизить" class="w-8 h-8 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 flex items-center justify-center text-gray-200 text-base font-semibold transition">
+          +
+        </button>
+        <button id="resetViewBtn" title="Сбросить вид" class="px-2.5 h-8 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs text-gray-300 font-medium transition">
+          Сброс
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive 3D Canvas Viewport -->
+    <div id="canvasWrapper" class="relative w-full h-[500px] sm:h-[580px] lg:h-[630px] bg-[#131519]">
+      <canvas id="perceptionCanvas"></canvas>
+
+      <!-- Floating Legend Badge (Top Left inside canvas) -->
+      <div class="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#1b1d22]/90 backdrop-blur-md border border-white/10 rounded-xl px-3 py-2 text-[11px] text-gray-300 space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-sm bg-blue-500/25 border border-blue-400/70"></span>
+          <span>Целевой объём «Эрикоты» (X: 7.5–10, Y: 8–10, Z: 120–165 ₽)</span>
+        </div>
+        <div class="text-gray-400 text-[10px]">
+          Пунктир вниз от сферы → проекция на плоскость базовой цены (50 ₽)
+        </div>
+      </div>
+
+      <!-- Interactive Hover / Tap Tooltip Card -->
+      <div id="tooltipCard" class="hidden pointer-events-none absolute z-20 w-72 sm:w-80 bg-[#181a20]/95 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 shadow-2xl transition-opacity duration-150">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span id="ttGroupBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/20 text-blue-300">
+            <span id="ttDot" class="w-2 h-2 rounded-full bg-blue-400"></span>
+            <span id="ttGroupName">Группа</span>
+          </span>
+          <span id="ttCoords" class="text-[10px] font-mono text-gray-400">X: 0 | Y: 0 | Z: 0</span>
+        </div>
+        <div id="ttTitle" class="text-sm font-bold text-white leading-snug mb-2">
+          Название продукта
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs bg-[#121316] rounded-xl p-2.5 border border-white/[0.06]">
+          <div>
+            <div class="text-[10px] text-gray-400">Формат и вес</div>
+            <div id="ttFormat" class="font-medium text-gray-200 mt-0.5">—</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-gray-400">Белок на порцию</div>
+            <div id="ttProtein" class="font-semibold text-emerald-400 mt-0.5">—</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-gray-400">Розничная цена</div>
+            <div id="ttPrice" class="font-semibold text-white mt-0.5">—</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-gray-400">Цена за 1 г белка</div>
+            <div id="ttPricePerGram" class="font-semibold text-blue-300 mt-0.5">—</div>
+          </div>
+        </div>
+        <div class="mt-2 pt-2 border-t border-white/[0.07] flex justify-between text-[11px] text-gray-400">
+          <span>Удобство/вкус: <strong id="ttScoreX" class="text-gray-200">0</strong>/10</span>
+          <span>Белок/сытость: <strong id="ttScoreY" class="text-gray-200">0</strong>/10</span>
+        </div>
+      </div>
+
+      <!-- Toast Notification for PNG Export -->
+      <div id="toastMsg" class="hidden absolute bottom-4 right-4 bg-emerald-600/95 text-white text-xs font-medium px-3.5 py-2 rounded-xl shadow-lg">
+        Изображение PNG сохранено
+      </div>
+    </div>
+
+    <!-- Bottom Legend & Group Filter Pills -->
+    <div class="px-4 sm:px-6 py-3.5 bg-[#181a20] border-t border-white/[0.07]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <span class="text-xs font-medium text-gray-400">Фильтр групп на 3D-карте (нажмите, чтобы скрыть/показать):</span>
+        <button id="showAllGroupsBtn" class="text-xs text-blue-400 hover:text-blue-300 font-medium self-start sm:self-auto">
+          Показать все группы
+        </button>
+      </div>
+
+      <div id="filterPillsContainer" class="mt-2.5 flex flex-wrap items-center gap-2">
+        <!-- Pills injected dynamically via JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // ---------------------------------------------------------
+      // 1. DATA & GROUP DEFINITIONS
+      // ---------------------------------------------------------
+      const GROUPS = [
+        { id: 'our', label: 'Наш продукт', color: '#3b82f6', glow: 'rgba(59, 130, 246, 0.55)', active: true },
+        { id: 'ideal', label: 'Идеальная точка сегмента', color: '#ec4899', glow: 'rgba(236, 72, 153, 0.55)', active: true },
+        { id: 'direct', label: 'Прямые конкуренты', color: '#a855f7', glow: 'rgba(168, 85, 247, 0.45)', active: true },
+        { id: 'category', label: 'Товарные конкуренты', color: '#22c55e', glow: 'rgba(34, 197, 94, 0.45)', active: true },
+        { id: 'indirect', label: 'Косвенные конкуренты', color: '#eab308', glow: 'rgba(234, 179, 8, 0.45)', active: true }
+      ];
+
+      // X: Convenience & Dessert Taste (0..10)
+      // Y: Protein & Satiety (0..10)
+      // Z: Retail Price in RUB (50..250)
+      const DATA_POINTS = [
+        // 1. Наш продукт (#3b82f6)
+        {
+          id: 'erikota-go',
+          name: 'Эрикота GO (тюбик, 100 г)',
+          shortName: 'Эрикота GO (22 г)',
+          groupId: 'our',
+          x: 9.2,
+          y: 8.8,
+          z: 145,
+          format: 'Дой-пак / пауч to-go, 100 г',
+          proteinStr: '22 г',
+          priceStr: '~145 ₽',
+          ppgStr: '6,59 ₽/г',
+          isKey: true,
+          radius: 9.5,
+          labelOffset: { dx: 12, dy: -12 }
+        },
+        {
+          id: 'erikota-cup',
+          name: 'Эрикота CUP (стакан с ложкой, 150 г)',
+          shortName: 'Эрикота CUP (22 г)',
+          groupId: 'our',
+          x: 7.6,
+          y: 8.8,
+          z: 145,
+          format: 'Стакан + ложка в крышке, 150 г',
+          proteinStr: '22 г',
+          priceStr: '~145 ₽',
+          ppgStr: '6,59 ₽/г',
+          isKey: true,
+          radius: 9.0,
+          labelOffset: { dx: -14, dy: -14, align: 'right' }
+        },
+
+        // 2. Идеальная точка сегмента (#ec4899)
+        {
+          id: 'ideal-point',
+          name: 'Идеальная точка («ЗОЖ-стремящиеся»)',
+          shortName: 'Идеальная точка',
+          groupId: 'ideal',
+          x: 9.5,
+          y: 9.2,
+          z: 140,
+          format: 'Целевой ориентир сегмента 18–34 лет',
+          proteinStr: '22+ г',
+          priceStr: '130–150 ₽',
+          ppgStr: '~6,36 ₽/г',
+          isKey: true,
+          isDiamond: true,
+          radius: 8.5,
+          labelOffset: { dx: 12, dy: -16 }
+        },
+
+        // 3. Прямые конкуренты (#a855f7)
+        {
+          id: 'ehrmann-pudding',
+          name: 'Ehrmann High Protein пудинг (200 г)',
+          shortName: 'Ehrmann пудинг (20 г)',
+          groupId: 'direct',
+          x: 5.5,
+          y: 7.8,
+          z: 140,
+          format: 'Пластиковый стакан (без ложки), 200 г',
+          proteinStr: '20 г',
+          priceStr: '115–165 ₽',
+          ppgStr: '7,00 ₽/г',
+          isKey: true,
+          radius: 7.2,
+          labelOffset: { dx: 10, dy: -10 }
+        },
+        {
+          id: 'vv-ricotta-pro',
+          name: 'Рикотта протеиновая ВкусВилл (200 г)',
+          shortName: 'Рикотта ВВ протеин (15 г)',
+          groupId: 'direct',
+          x: 3.2,
+          y: 6.8,
+          z: 185,
+          format: 'Пластиковая банка, 200 г',
+          proteinStr: '15 г',
+          priceStr: '185 ₽',
+          ppgStr: '12,33 ₽/г',
+          isKey: false,
+          radius: 6.8,
+          labelOffset: { dx: -10, dy: -10, align: 'right' }
+        },
+        {
+          id: 'shock-milk',
+          name: 'Shock Milk протеиновый творог (150 г)',
+          shortName: 'Shock Milk (15 г)',
+          groupId: 'direct',
+          x: 5.2,
+          y: 6.8,
+          z: 229,
+          format: 'Пластиковый стаканчик, 150 г',
+          proteinStr: '15 г',
+          priceStr: '229 ₽',
+          ppgStr: '15,27 ₽/г',
+          isKey: true,
+          radius: 7.0,
+          labelOffset: { dx: 10, dy: -10 }
+        },
+
+        // 4. Товарные конкуренты (#22c55e)
+        {
+          id: 'exponenta',
+          name: 'Exponenta High-Pro (250 г)',
+          shortName: 'Exponenta (30 г)',
+          groupId: 'category',
+          x: 6.0,
+          y: 9.5,
+          z: 222,
+          format: 'Стаканчик с фольгой (напиток), 250 г',
+          proteinStr: '30 г',
+          priceStr: '222 ₽',
+          ppgStr: '7,40 ₽/г',
+          isKey: true,
+          radius: 7.5,
+          labelOffset: { dx: 10, dy: -12 }
+        },
+        {
+          id: 'hyper-cocktail',
+          name: 'HYPER High Protein коктейль (250 г)',
+          shortName: 'HYPER коктейль (20 г)',
+          groupId: 'category',
+          x: 6.8,
+          y: 7.8,
+          z: 180,
+          format: 'Пластиковая бутылка (напиток), 250 г',
+          proteinStr: '20 г',
+          priceStr: '~180 ₽',
+          ppgStr: '9,00 ₽/г',
+          isKey: false,
+          radius: 6.8,
+          labelOffset: { dx: 10, dy: -8 }
+        },
+        {
+          id: 'unagrande-pro',
+          name: 'Рикотта Unagrande протеиновая (200 г)',
+          shortName: 'Рикотта Unagrande (20,5 г)',
+          groupId: 'category',
+          x: 3.0,
+          y: 8.2,
+          z: 145,
+          format: 'Пластиковая банка (несладкая), 200 г',
+          proteinStr: '20,5 г',
+          priceStr: '145 ₽',
+          ppgStr: '7,07 ₽/г',
+          isKey: true,
+          radius: 7.2,
+          labelOffset: { dx: -10, dy: -10, align: 'right' }
+        },
+        {
+          id: 'teos-greek',
+          name: 'Йогурт Teos Греческий 2% (140 г)',
+          shortName: 'Teos Греческий (11,2 г)',
+          groupId: 'category',
+          x: 3.8,
+          y: 5.2,
+          z: 81,
+          format: 'Пластиковый стаканчик, 140 г',
+          proteinStr: '11,2 г',
+          priceStr: '81 ₽',
+          ppgStr: '7,23 ₽/г',
+          isKey: false,
+          radius: 6.5,
+          labelOffset: { dx: -10, dy: 12, align: 'right' }
+        },
+        {
+          id: 'pretto-strawberry',
+          name: 'Рикотта Pretto с клубникой (140 г)',
+          shortName: 'Рикотта Pretto (4,5 г)',
+          groupId: 'category',
+          x: 4.8,
+          y: 2.5,
+          z: 83,
+          format: 'Пластиковый стаканчик, 140 г',
+          proteinStr: '4,5 г',
+          priceStr: '83 ₽',
+          ppgStr: '18,44 ₽/г',
+          isKey: false,
+          radius: 6.5,
+          labelOffset: { dx: -10, dy: 12, align: 'right' }
+        },
+
+        // 5. Косвенные конкуренты (#eab308)
+        {
+          id: 'samokat-bar-40',
+          name: 'Батончик Самокат 40% протеина (40 г)',
+          shortName: 'Батончик Самокат (16,1 г)',
+          groupId: 'indirect',
+          x: 6.2,
+          y: 7.0,
+          z: 99,
+          format: 'Флоу-пак (батончик), 40 г',
+          proteinStr: '16,1 г',
+          priceStr: '99 ₽',
+          ppgStr: '6,15 ₽/г',
+          isKey: true,
+          radius: 7.0,
+          labelOffset: { dx: 10, dy: 10 }
+        },
+        {
+          id: 'bombbar-25',
+          name: 'Батончик Bombbar 25% (40 г)',
+          shortName: 'Bombbar 25% (10 г)',
+          groupId: 'indirect',
+          x: 5.8,
+          y: 5.0,
+          z: 134,
+          format: 'Флоу-пак (батончик), 40 г',
+          proteinStr: '10 г',
+          priceStr: '134 ₽',
+          ppgStr: '13,40 ₽/г',
+          isKey: false,
+          radius: 6.5,
+          labelOffset: { dx: -10, dy: 10, align: 'right' }
+        },
+        {
+          id: 'fitness-shock',
+          name: 'Батончик FitnessShock 20% (50 г)',
+          shortName: 'FitnessShock (10 г)',
+          groupId: 'indirect',
+          x: 6.0,
+          y: 5.0,
+          z: 139,
+          format: 'Флоу-пак (батончик), 50 г',
+          proteinStr: '10 г',
+          priceStr: '139 ₽',
+          ppgStr: '13,90 ₽/г',
+          isKey: false,
+          radius: 6.5,
+          labelOffset: { dx: 10, dy: -6 }
+        },
+        {
+          id: 'rostagro-syrok',
+          name: 'Сырок А. Ростагрокомплекс (50 г)',
+          shortName: 'Сырок Ростагрокомплекс',
+          groupId: 'indirect',
+          x: 7.8,
+          y: 2.2,
+          z: 104,
+          format: 'Коробка + фольга (глазированный сырок), 50 г',
+          proteinStr: '4,2 г',
+          priceStr: '104 ₽',
+          ppgStr: '24,76 ₽/г',
+          isKey: true,
+          radius: 6.8,
+          labelOffset: { dx: 10, dy: -8 }
+        },
+        {
+          id: 'samokat-syrok',
+          name: 'Сырок Самокат со сгущёнкой (50 г)',
+          shortName: 'Сырок Самокат (4,2 г)',
+          groupId: 'indirect',
+          x: 7.6,
+          y: 2.2,
+          z: 75,
+          format: 'Флоу-пак (глазированный сырок), 50 г',
+          proteinStr: '4,2 г',
+          priceStr: '75 ₽',
+          ppgStr: '17,86 ₽/г',
+          isKey: false,
+          radius: 6.5,
+          labelOffset: { dx: 10, dy: 12 }
+        }
+      ];
+
+      // ---------------------------------------------------------
+      // 2. CAMERA & 3D PROJECTION STATE
+      // ---------------------------------------------------------
+      const PRESETS = {
+        iso:   { yaw: -0.62, pitch: 0.44, zoom: 1.0 },
+        top:   { yaw: 0.0,   pitch: Math.PI / 2 - 0.001, zoom: 1.08 }, // X vs Y (Classic 2x2)
+        front: { yaw: 0.0,   pitch: 0.02, zoom: 1.05 }, // X vs Z (Convenience vs Price)
+        side:  { yaw: -Math.PI / 2, pitch: 0.02, zoom: 1.05 } // Y vs Z (Protein vs Price)
+      };
+
+      let camera = {
+        yaw: PRESETS.iso.yaw,
+        pitch: PRESETS.iso.pitch,
+        zoom: PRESETS.iso.zoom,
+        targetYaw: PRESETS.iso.yaw,
+        targetPitch: PRESETS.iso.pitch,
+        targetZoom: PRESETS.iso.zoom
+      };
+
+      let labelMode = 'all'; // 'all' | 'key' | 'none'
+      let hoveredPoint = null;
+      let selectedPoint = null;
+      let projectedNodes = [];
+
+      // Canvas setup
+      const canvas = document.getElementById('perceptionCanvas');
+      const ctx = canvas.getContext('2d');
+      const wrapper = document.getElementById('canvasWrapper');
+      const tooltipCard = document.getElementById('tooltipCard');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        const rect = wrapper.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+      }
+
+      // Normalize domain coordinates (X: 0..10, Y: 0..10, Z: 50..250) into centered 3D space [-1, 1]
+      // In 3D screen space:
+      // nx -> horizontal right (+X)
+      // nz -> vertical up (+Y in world, mapped to screen up)
+      // ny -> depth into screen (+Z in world)
+      function toWorld(x, y, z) {
+        const nx = (x - 5) / 5;          // -1 to +1
+        const ny = (y - 5) / 5;          // -1 to +1
+        const nz = (z - 150) / 100;      // -1 (50 ₽) to +1 (250 ₽)
+        return { x: nx, y: nz * 0.88, z: ny };
+      }
+
+      function project3D(wx, wy, wz) {
+        const cosY = Math.cos(camera.yaw);
+        const sinY = Math.sin(camera.yaw);
+        const cosP = Math.cos(camera.pitch);
+        const sinP = Math.sin(camera.pitch);
+
+        // Rotate around Y axis (yaw)
+        const x1 = wx * cosY - wz * sinY;
+        const z1 = wx * sinY + wz * cosY;
+
+        // Rotate around X axis (pitch)
+        const y2 = wy * cosP - z1 * sinP;
+        const z2 = wy * sinP + z1 * cosP;
+
+        // Perspective projection
+        const fov = 4.4;
+        const dist = fov + z2;
+        const scale = (Math.min(width, height) * 0.34 * camera.zoom) * (fov / Math.max(dist, 1.2));
+
+        const sx = width * 0.5 + x1 * scale;
+        const sy = height * 0.52 - y2 * scale;
+
+        return { sx, sy, depth: z2, scale };
+      }
+
+      // ---------------------------------------------------------
+      // 3. RENDERING ENGINE
+      // ---------------------------------------------------------
+      function drawLine3D(p1, p2, color, lineWidth = 1, dash = []) {
+        const a = project3D(p1.x, p1.y, p1.z);
+        const b = project3D(p2.x, p2.y, p2.z);
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash(dash);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawPolygon3D(worldPts, fillColor, strokeColor = null, lineWidth = 1) {
+        const pts = worldPts.map(p => project3D(p.x, p.y, p.z));
+        ctx.save();
+        ctx.beginPath();
+        pts.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.sx, pt.sy);
+          else ctx.lineTo(pt.sx, pt.sy);
+        });
+        ctx.closePath();
+        if (fillColor) {
+          ctx.fillStyle = fillColor;
+          ctx.fill();
+        }
+        if (strokeColor) {
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawTargetVolume() {
+        // Optimal zone: X: 7.5..10, Y: 8.0..10, Z: 120..165 ₽
+        const x0 = 7.5, x1 = 10.0;
+        const y0 = 8.0, y1 = 10.0;
+        const z0 = 120, z1 = 165;
+
+        const c000 = toWorld(x0, y0, z0);
+        const c100 = toWorld(x1, y0, z0);
+        const c110 = toWorld(x1, y1, z0);
+        const c010 = toWorld(x0, y1, z0);
+
+        const c001 = toWorld(x0, y0, z1);
+        const c101 = toWorld(x1, y0, z1);
+        const c111 = toWorld(x1, y1, z1);
+        const c011 = toWorld(x0, y1, z1);
+
+        const fill = 'rgba(59, 130, 246, 0.11)';
+        const stroke = 'rgba(96, 165, 250, 0.55)';
+
+        // 6 faces of target box
+        drawPolygon3D([c000, c100, c110, c010], fill, stroke, 1);
+        drawPolygon3D([c001, c101, c111, c011], 'rgba(59, 130, 246, 0.16)', stroke, 1.2);
+        drawPolygon3D([c000, c100, c101, c001], fill, stroke, 1);
+        drawPolygon3D([c100, c110, c111, c101], fill, stroke, 1);
+        drawPolygon3D([c110, c010, c011, c111], fill, stroke, 1);
+        drawPolygon3D([c010, c000, c001, c011], fill, stroke, 1);
+
+        // Floor footprint on Z = 50
+        const f00 = toWorld(x0, y0, 50);
+        const f10 = toWorld(x1, y0, 50);
+        const f11 = toWorld(x1, y1, 50);
+        const f01 = toWorld(x0, y1, 50);
+        drawPolygon3D([f00, f10, f11, f01], 'rgba(59, 130, 246, 0.08)', 'rgba(96, 165, 250, 0.35)', 1);
+      }
+
+      function drawAxesAndGrid() {
+        // 1. Base Floor Grid (Z = 50 ₽, X: 0..10, Y: 0..10)
+        for (let i = 0; i <= 10; i += 2) {
+          const isMid = i === 5;
+          const color = isMid ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.06)';
+          drawLine3D(toWorld(i, 0, 50), toWorld(i, 10, 50), color, 1);
+          drawLine3D(toWorld(0, i, 50), toWorld(10, i, 50), color, 1);
+        }
+        // Center quadrant dividers on floor (X = 5, Y = 5)
+        drawLine3D(toWorld(5, 0, 50), toWorld(5, 10, 50), 'rgba(255, 255, 255, 0.2)', 1, [4, 4]);
+        drawLine3D(toWorld(0, 5, 50), toWorld(10, 5, 50), 'rgba(255, 255, 255, 0.2)', 1, [4, 4]);
+
+        // 2. Back & Side Wall Price Grid (Z: 50, 100, 150, 200, 250)
+        const priceLevels = [50, 100, 150, 200, 250];
+        priceLevels.forEach(price => {
+          const isMid = price === 150;
+          const wallColor = isMid ? 'rgba(255, 255, 255, 0.13)' : 'rgba(255, 255, 255, 0.05)';
+          // Back wall (Y = 10)
+          drawLine3D(toWorld(0, 10, price), toWorld(10, 10, price), wallColor, 1);
+          // Left wall (X = 0)
+          drawLine3D(toWorld(0, 0, price), toWorld(0, 10, price), wallColor, 1);
+        });
+
+        // Vertical wall grid lines
+        for (let i = 0; i <= 10; i += 2) {
+          drawLine3D(toWorld(i, 10, 50), toWorld(i, 10, 250), 'rgba(255, 255, 255, 0.045)', 1);
+          drawLine3D(toWorld(0, i, 50), toWorld(0, i, 250), 'rgba(255, 255, 255, 0.045)', 1);
+        }
+
+        // 3. Main Bounding Edges (Axes)
+        // X-axis (Convenience: 0..10 at Y=0, Z=50)
+        drawLine3D(toWorld(0, 0, 50), toWorld(10, 0, 50), 'rgba(147, 197, 253, 0.65)', 1.8);
+        // Y-axis (Protein: 0..10 at X=0, Z=50)
+        drawLine3D(toWorld(0, 0, 50), toWorld(0, 10, 50), 'rgba(110, 231, 183, 0.65)', 1.8);
+        // Z-axis (Price: 50..250 at X=0, Y=0)
+        drawLine3D(toWorld(0, 0, 50), toWorld(0, 0, 250), 'rgba(253, 224, 71, 0.65)', 1.8);
+
+        // Top cube frame subtle edges
+        drawLine3D(toWorld(0, 10, 250), toWorld(10, 10, 250), 'rgba(255,255,255,0.1)', 1);
+        drawLine3D(toWorld(0, 0, 250), toWorld(0, 10, 250), 'rgba(255,255,255,0.1)', 1);
+        drawLine3D(toWorld(10, 10, 50), toWorld(10, 10, 250), 'rgba(255,255,255,0.1)', 1);
+
+        // 4. Axis Tick Labels
+        ctx.save();
+        ctx.font = '500 10px Inter, sans-serif';
+        ctx.fillStyle = '#9ca3af';
+
+        // X-axis ticks (0, 2, 4, 6, 8, 10)
+        for (let x = 0; x <= 10; x += 2) {
+          const pt = project3D(toWorld(x, 0, 50).x, toWorld(x, 0, 50).y, toWorld(x, 0, 50).z);
+          ctx.textAlign = 'center';
+          ctx.fillText(String(x), pt.sx, pt.sy + 14);
+        }
+
+        // Y-axis ticks (2, 4, 6, 8, 10)
+        for (let y = 2; y <= 10; y += 2) {
+          const pt = project3D(toWorld(0, y, 50).x, toWorld(0, y, 50).y, toWorld(0, y, 50).z);
+          ctx.textAlign = 'right';
+          ctx.fillText(String(y), pt.sx - 10, pt.sy + 4);
+        }
+
+        // Z-axis ticks (50 ₽, 100 ₽, 150 ₽, 200 ₽, 250 ₽)
+        priceLevels.forEach(p => {
+          const pt = project3D(toWorld(0, 0, p).x, toWorld(0, 0, p).y, toWorld(0, 0, p).z);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = p === 150 ? '#e5e7eb' : '#9ca3af';
+          ctx.fillText(`${p} ₽`, pt.sx - 10, pt.sy + 3);
+        });
+
+        // 5. Primary Axis Titles
+        ctx.font = '600 11.5px Inter, sans-serif';
+
+        // X Axis Title
+        const xTitlePt = project3D(toWorld(5.3, -0.9, 50).x, toWorld(5.3, -0.9, 50).y, toWorld(5.3, -0.9, 50).z);
+        ctx.fillStyle = '#93c5fd';
+        ctx.textAlign = 'center';
+        ctx.fillText('Удобство на ходу (to-go) и вкус десерта (0–10) →', xTitlePt.sx, xTitlePt.sy + 22);
+
+        // Y Axis Title
+        const yTitlePt = project3D(toWorld(-0.9, 5.5, 50).x, toWorld(-0.9, 5.5, 50).y, toWorld(-0.9, 5.5, 50).z);
+        ctx.fillStyle = '#6ee7b7';
+        ctx.textAlign = 'right';
+        ctx.fillText('Белок и сытость (0–10)', yTitlePt.sx - 14, yTitlePt.sy);
+
+        // Z Axis Title
+        const zTitlePt = project3D(toWorld(0, 0, 265).x, toWorld(0, 0, 265).y, toWorld(0, 0, 265).z);
+        ctx.fillStyle = '#fde047';
+        ctx.textAlign = 'center';
+        ctx.fillText('↑ Цена (₽)', zTitlePt.sx, zTitlePt.sy - 8);
+
+        ctx.restore();
+      }
+
+      function drawPointsAndLabels() {
+        const activeGroupIds = new Set(GROUPS.filter(g => g.active).map(g => g.id));
+        const visiblePoints = DATA_POINTS.filter(p => activeGroupIds.has(p.groupId));
+
+        // Project all visible points & sort back-to-front (painter's algorithm)
+        const computed = visiblePoints.map(pt => {
+          const wPos = toWorld(pt.x, pt.y, pt.z);
+          const wFloor = toWorld(pt.x, pt.y, 50);
+          const proj = project3D(wPos.x, wPos.y, wPos.z);
+          const floorProj = project3D(wFloor.x, wFloor.y, wFloor.z);
+          const group = GROUPS.find(g => g.id === pt.groupId);
+          return {
+            pt,
+            group,
+            proj,
+            floorProj
+          };
+        });
+
+        computed.sort((a, b) => b.proj.depth - a.proj.depth);
+        projectedNodes = computed;
+
+        // First pass: drop-lines & floor shadows
+        computed.forEach(({ pt, group, proj, floorProj }) => {
+          const isHighlighted = (hoveredPoint && hoveredPoint.id === pt.id) || (selectedPoint && selectedPoint.id === pt.id);
+
+          // Vertical dashed drop-line to Z = 50 ₽ floor
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = isHighlighted ? group.color : 'rgba(255, 255, 255, 0.18)';
+          ctx.lineWidth = isHighlighted ? 1.6 : 1;
+          ctx.moveTo(proj.sx, proj.sy);
+          ctx.lineTo(floorProj.sx, floorProj.sy);
+          ctx.stroke();
+          ctx.restore();
+
+          // Floor anchor dot
+          ctx.save();
+          ctx.beginPath();
+          ctx.fillStyle = isHighlighted ? group.color : 'rgba(255, 255, 255, 0.25)';
+          ctx.arc(floorProj.sx, floorProj.sy, isHighlighted ? 3.5 : 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // Second pass: 3D Spheres / Diamonds
+        computed.forEach(({ pt, group, proj }) => {
+          const isHighlighted = (hoveredPoint && hoveredPoint.id === pt.id) || (selectedPoint && selectedPoint.id === pt.id);
+          const depthScale = Math.max(0.75, Math.min(1.25, 4.4 / (4.4 + proj.depth)));
+          const r = pt.radius * depthScale * (isHighlighted ? 1.32 : 1.0);
+
+          ctx.save();
+
+          // Outer glow for key items or hovered
+          if (pt.groupId === 'our' || pt.groupId === 'ideal' || isHighlighted) {
+            ctx.shadowColor = group.color;
+            ctx.shadowBlur = isHighlighted ? 20 : 12;
+          }
+
+          if (pt.isDiamond) {
+            // Diamond shape for Ideal Segment Point
+            ctx.beginPath();
+            ctx.moveTo(proj.sx, proj.sy - r * 1.25);
+            ctx.lineTo(proj.sx + r * 1.25, proj.sy);
+            ctx.lineTo(proj.sx, proj.sy + r * 1.25);
+            ctx.lineTo(proj.sx - r * 1.25, proj.sy);
+            ctx.closePath();
+            ctx.fillStyle = group.color;
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+          } else {
+            // 3D Radial Gradient Sphere
+            const grad = ctx.createRadialGradient(
+              proj.sx - r * 0.32,
+              proj.sy - r * 0.32,
+              r * 0.1,
+              proj.sx,
+              proj.sy,
+              r
+            );
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.28, group.color);
+            grad.addColorStop(1, shadeColor(group.color, -38));
+
+            ctx.beginPath();
+            ctx.arc(proj.sx, proj.sy, r, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            if (pt.groupId === 'our' || isHighlighted) {
+              ctx.lineWidth = isHighlighted ? 2 : 1.3;
+              ctx.strokeStyle = '#ffffff';
+              ctx.stroke();
+            }
+          }
+
+          ctx.restore();
+        });
+
+        // Third pass: Smart Non-Overlapping Labels
+        if (labelMode !== 'none') {
+          const placedBoxes = [];
+
+          // Draw labels in front-to-back priority so foreground labels win placement
+          const labelOrder = [...computed].reverse();
+
+          labelOrder.forEach(({ pt, group, proj }) => {
+            const isHighlighted = (hoveredPoint && hoveredPoint.id === pt.id) || (selectedPoint && selectedPoint.id === pt.id);
+            if (labelMode === 'key' && !pt.isKey && !isHighlighted) return;
+
+            const text = pt.shortName;
+            ctx.save();
+            ctx.font = (pt.groupId === 'our' || pt.groupId === 'ideal' || isHighlighted)
+              ? '600 11.5px Inter, sans-serif'
+              : '500 10.5px Inter, sans-serif';
+
+            const metrics = ctx.measureText(text);
+            const textW = metrics.width;
+            const textH = 14;
+            const padX = 5;
+
+            const baseDx = pt.labelOffset?.dx ?? 10;
+            const baseDy = pt.labelOffset?.dy ?? -10;
+            const alignRight = pt.labelOffset?.align === 'right';
+
+            // Candidate offsets to prevent overlaps
+            const candidates = [
+              { dx: baseDx, dy: baseDy, align: alignRight ? 'right' : 'left' },
+              { dx: 11, dy: -11, align: 'left' },
+              { dx: -11, dy: -11, align: 'right' },
+              { dx: 11, dy: 14, align: 'left' },
+              { dx: -11, dy: 14, align: 'right' },
+              { dx: 0, dy: -18, align: 'center' },
+              { dx: 0, dy: 20, align: 'center' }
+            ];
+
+            let chosen = candidates[0];
+            for (const cand of candidates) {
+              let lx = proj.sx + cand.dx;
+              const ly = proj.sy + cand.dy;
+              let boxX = lx - padX;
+              if (cand.align === 'right') boxX = lx - textW - padX;
+              if (cand.align === 'center') boxX = lx - textW / 2 - padX;
+              const boxY = ly - textH + 3;
+              const boxW = textW + padX * 2;
+              const boxH = textH + 2;
+
+              // Check canvas bounds & collision with already placed boxes
+              const outOfBounds = boxX < 6 || boxX + boxW > width - 6 || boxY < 6 || boxY + boxH > height - 6;
+              const collides = placedBoxes.some(b =>
+                boxX < b.x + b.w &&
+                boxX + boxW > b.x &&
+                boxY < b.y + b.h &&
+                boxY + boxH > b.y
+              );
+
+              if (!outOfBounds && !collides) {
+                chosen = cand;
+                placedBoxes.push({ x: boxX, y: boxY, w: boxW, h: boxH });
+                break;
+              }
+            }
+
+            const lx = proj.sx + chosen.dx;
+            const ly = proj.sy + chosen.dy;
+
+            // Subtle leader line if offset is significant
+            ctx.beginPath();
+            ctx.strokeStyle = isHighlighted ? group.color : 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 1;
+            ctx.moveTo(proj.sx, proj.sy);
+            ctx.lineTo(lx, ly - 3);
+            ctx.stroke();
+
+            // Pill background behind label for readability
+            let bgX = lx - padX;
+            if (chosen.align === 'right') bgX = lx - textW - padX;
+            if (chosen.align === 'center') bgX = lx - textW / 2 - padX;
+
+            ctx.fillStyle = isHighlighted ? 'rgba(24, 26, 32, 0.96)' : 'rgba(19, 21, 25, 0.78)';
+            roundRect(ctx, bgX, ly - textH + 3, textW + padX * 2, textH + 2, 5);
+            ctx.fill();
+
+            if (pt.groupId === 'our' || isHighlighted) {
+              ctx.strokeStyle = group.color;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = (pt.groupId === 'our' || isHighlighted) ? '#ffffff' : '#e5e7eb';
+            ctx.textAlign = chosen.align;
+            ctx.fillText(text, lx, ly);
+            ctx.restore();
+          });
+        }
+      }
+
+      function shadeColor(hex, percent) {
+        const num = parseInt(hex.replace('#', ''), 16);
+        const amt = Math.round(2.55 * percent);
+        const R = Math.max(0, Math.min(255, (num >> 16) + amt));
+        const G = Math.max(0, Math.min(255, ((num >> 8) & 0x00ff) + amt));
+        const B = Math.max(0, Math.min(255, (num & 0x0000ff) + amt));
+        return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function renderScene() {
+        // Smooth camera interpolation
+        camera.yaw += (camera.targetYaw - camera.yaw) * 0.14;
+        camera.pitch += (camera.targetPitch - camera.pitch) * 0.14;
+        camera.zoom += (camera.targetZoom - camera.zoom) * 0.14;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        // Background
+        ctx.fillStyle = '#131519';
+        ctx.fillRect(0, 0, width, height);
+
+        // Subtle radial ambient glow in center
+        const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.5, 20, width * 0.5, height * 0.5, width * 0.65);
+        bgGrad.addColorStop(0, 'rgba(37, 99, 235, 0.05)');
+        bgGrad.addColorStop(1, 'rgba(19, 21, 25, 0)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        drawAxesAndGrid();
+        drawTargetVolume();
+        drawPointsAndLabels();
+
+        ctx.restore();
+        requestAnimationFrame(renderScene);
+      }
+
+      // ---------------------------------------------------------
+      // 4. INTERACTIVITY: DRAG ROTATION, ZOOM & HOVER TOOLTIP
+      // ---------------------------------------------------------
+      let isDragging = false;
+      let dragStart = { x: 0, y: 0 };
+      let dragMoved = false;
+
+      function getPointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function hitTest(px, py) {
+        // Check front-to-back
+        for (let i = projectedNodes.length - 1; i >= 0; i--) {
+          const { pt, proj } = projectedNodes[i];
+          const dist = Math.hypot(px - proj.sx, py - proj.sy);
+          if (dist <= pt.radius + 9) {
+            return pt;
+          }
+        }
+        return null;
+      }
+
+      function updateTooltip(pt, px, py) {
+        if (!pt) {
+          tooltipCard.classList.add('hidden');
+          return;
+        }
+        const group = GROUPS.find(g => g.id === pt.groupId);
+        document.getElementById('ttGroupName').textContent = group.label;
+        document.getElementById('ttDot').style.backgroundColor = group.color;
+        const badge = document.getElementById('ttGroupBadge');
+        badge.style.backgroundColor = group.color + '28';
+        badge.style.color = '#f3f4f6';
+
+        document.getElementById('ttCoords').textContent = `X:${pt.x} | Y:${pt.y} | Z:${pt.z}₽`;
+        document.getElementById('ttTitle').textContent = pt.name;
+        document.getElementById('ttFormat').textContent = pt.format;
+        document.getElementById('ttProtein').textContent = pt.proteinStr;
+        document.getElementById('ttPrice').textContent = pt.priceStr;
+        document.getElementById('ttPricePerGram').textContent = pt.ppgStr;
+        document.getElementById('ttScoreX').textContent = pt.x;
+        document.getElementById('ttScoreY').textContent = pt.y;
+
+        tooltipCard.classList.remove('hidden');
+
+        // Keep tooltip inside viewport
+        const cardW = tooltipCard.offsetWidth || 300;
+        const cardH = tooltipCard.offsetHeight || 180;
+        let left = px + 16;
+        let top = py - 20;
+        if (left + cardW > width - 12) left = px - cardW - 16;
+        if (top + cardH > height - 12) top = height - cardH - 12;
+        if (top < 12) top = 12;
+
+        tooltipCard.style.left = `${left}px`;
+        tooltipCard.style.top = `${top}px`;
+      }
+
+      function onPointerDown(e) {
+        isDragging = true;
+        dragMoved = false;
+        dragStart = getPointerPos(e);
+      }
+
+      function onPointerMove(e) {
+        const pos = getPointerPos(e);
+        if (isDragging) {
+          const dx = pos.x - dragStart.x;
+          const dy = pos.y - dragStart.y;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+            dragMoved = true;
+            clearPresetActive();
+          }
+          camera.targetYaw += dx * 0.0075;
+          camera.targetPitch = Math.max(-1.45, Math.min(1.56, camera.targetPitch + dy * 0.0075));
+          dragStart = pos;
+          tooltipCard.classList.add('hidden');
+        } else {
+          const hit = hitTest(pos.x, pos.y);
+          hoveredPoint = hit;
+          canvas.style.cursor = hit ? 'pointer' : 'grab';
+          updateTooltip(hit || selectedPoint, pos.x, pos.y);
+        }
+      }
+
+      function onPointerUp(e) {
+        if (!dragMoved) {
+          const pos = e.changedTouches ? {
+            x: e.changedTouches[0].clientX - canvas.getBoundingClientRect().left,
+            y: e.changedTouches[0].clientY - canvas.getBoundingClientRect().top
+          } : getPointerPos(e);
+          const hit = hitTest(pos.x, pos.y);
+          selectedPoint = hit;
+          updateTooltip(hit, pos.x, pos.y);
+        }
+        isDragging = false;
+      }
+
+      canvas.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+
+      canvas.addEventListener('touchstart', onPointerDown, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (isDragging) e.preventDefault();
+        onPointerMove(e);
+      }, { passive: false });
+      canvas.addEventListener('touchend', onPointerUp);
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? -0.09 : 0.09;
+        camera.targetZoom = Math.max(0.6, Math.min(2.1, camera.targetZoom + delta));
+      }, { passive: false });
+
+      // ---------------------------------------------------------
+      // 5. UI CONTROLS: PRESETS, ZOOM, LABELS, FILTERS & EXPORT
+      // ---------------------------------------------------------
+      function clearPresetActive() {
+        document.querySelectorAll('#presetGroup .btn-preset').forEach(b => b.classList.remove('active'));
+      }
+
+      document.querySelectorAll('#presetGroup .btn-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-preset');
+          const p = PRESETS[key];
+          if (!p) return;
+          camera.targetYaw = p.yaw;
+          camera.targetPitch = p.pitch;
+          camera.targetZoom = p.zoom;
+          clearPresetActive();
+          btn.classList.add('active');
+        });
+      });
+
+      document.getElementById('zoomInBtn').addEventListener('click', () => {
+        camera.targetZoom = Math.min(2.1, camera.targetZoom + 0.16);
+      });
+      document.getElementById('zoomOutBtn').addEventListener('click', () => {
+        camera.targetZoom = Math.max(0.6, camera.targetZoom - 0.16);
+      });
+      document.getElementById('resetViewBtn').addEventListener('click', () => {
+        camera.targetYaw = PRESETS.iso.yaw;
+        camera.targetPitch = PRESETS.iso.pitch;
+        camera.targetZoom = PRESETS.iso.zoom;
+        selectedPoint = null;
+        tooltipCard.classList.add('hidden');
+        clearPresetActive();
+        document.querySelector('[data-preset="iso"]').classList.add('active');
+      });
+
+      // Label mode switches
+      const lblButtons = {
+        all: document.getElementById('lblAllBtn'),
+        key: document.getElementById('lblKeyBtn'),
+        none: document.getElementById('lblNoneBtn')
+      };
+
+      function setLabelMode(mode) {
+        labelMode = mode;
+        Object.entries(lblButtons).forEach(([k, btn]) => {
+          if (k === mode) {
+            btn.classList.add('bg-white/10', 'text-white');
+            btn.classList.remove('text-gray-400');
+          } else {
+            btn.classList.remove('bg-white/10', 'text-white');
+            btn.classList.add('text-gray-400');
+          }
+        });
+      }
+      lblButtons.all.addEventListener('click', () => setLabelMode('all'));
+      lblButtons.key.addEventListener('click', () => setLabelMode('key'));
+      lblButtons.none.addEventListener('click', () => setLabelMode('none'));
+
+      // Group Filter Pills
+      const pillsContainer = document.getElementById('filterPillsContainer');
+      function renderFilterPills() {
+        pillsContainer.innerHTML = '';
+        GROUPS.forEach(group => {
+          const count = DATA_POINTS.filter(p => p.groupId === group.id).length;
+          const btn = document.createElement('button');
+          btn.className = `filter-pill flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border ${
+            group.active ? 'active' : 'inactive'
+          }`;
+          btn.style.backgroundColor = group.active ? `${group.color}20` : 'rgba(255,255,255,0.03)';
+          btn.style.borderColor = group.active ? `${group.color}66` : 'rgba(255,255,255,0.1)';
+          btn.style.color = '#f3f4f6';
+
+          btn.innerHTML = `
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${group.color}"></span>
+            <span>${group.label}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-black/30 text-gray-300">${count}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            group.active = !group.active;
+            if (selectedPoint && selectedPoint.groupId === group.id && !group.active) {
+              selectedPoint = null;
+              tooltipCard.classList.add('hidden');
+            }
+            renderFilterPills();
+          });
+
+          pillsContainer.appendChild(btn);
+        });
+      }
+
+      document.getElementById('showAllGroupsBtn').addEventListener('click', () => {
+        GROUPS.forEach(g => (g.active = true));
+        renderFilterPills();
+      });
+
+      // High-Res PNG Export (includes header title, 3D canvas snapshot, and active legend)
+      document.getElementById('exportPngBtn').addEventListener('click', () => {
+        const exportCanvas = document.createElement('canvas');
+        const headerH = 84;
+        const footerH = 66;
+        const outW = canvas.width;
+        const outH = canvas.height + headerH * dpr + footerH * dpr;
+
+        exportCanvas.width = outW;
+        exportCanvas.height = outH;
+        const eCtx = exportCanvas.getContext('2d');
+        eCtx.scale(dpr, dpr);
+
+        const logicalW = outW / dpr;
+        const logicalH = outH / dpr;
+
+        // Full dark card background
+        eCtx.fillStyle = '#1b1d22';
+        eCtx.fillRect(0, 0, logicalW, logicalH);
+
+        // Header text
+        eCtx.fillStyle = '#ffffff';
+        eCtx.font = '700 20px Inter, sans-serif';
+        eCtx.fillText('3D Карта восприятия и цен: ЭкоНива «Эрикота»', 24, 34);
+
+        eCtx.fillStyle = '#9ca3af';
+        eCtx.font = '400 13px Inter, sans-serif';
+        eCtx.fillText('Трёхмерное позиционирование: Удобство и вкус (X) × Белок и сытость (Y) × Розничная цена в ₽ (Z)', 24, 58);
+
+        // Draw current 3D canvas frame
+        eCtx.drawImage(canvas, 0, headerH, logicalW, height);
+
+        // Footer Legend
+        const footerY = headerH + height;
+        eCtx.fillStyle = '#181a20';
+        eCtx.fillRect(0, footerY, logicalW, footerH);
+
+        let curX = 24;
+        const legY = footerY + 38;
+        eCtx.font = '500 12px Inter, sans-serif';
+
+        GROUPS.filter(g => g.active).forEach(g => {
+          eCtx.beginPath();
+          eCtx.fillStyle = g.color;
+          eCtx.arc(curX + 6, legY - 4, 5, 0, Math.PI * 2);
+          eCtx.fill();
+
+          eCtx.fillStyle = '#e5e7eb';
+          eCtx.fillText(g.label, curX + 18, legY);
+          curX += eCtx.measureText(g.label).width + 42;
+        });
+
+        // Trigger download
+        const link = document.createElement('a');
+        link.download = '3D_Karta_Vospriyatiya_Erikota.png';
+        link.href = exportCanvas.toDataURL('image/png');
+        link.click();
+
+        const toast = document.getElementById('toastMsg');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2400);
+      });
+
+      // Initialize
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      renderFilterPills();
+      requestAnimationFrame(renderScene);
+    })();
+  </script>
+</body>
+</html>
